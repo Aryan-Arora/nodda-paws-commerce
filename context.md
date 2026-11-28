@@ -1,6 +1,6 @@
 # Nodda Paws commerce: shared project context
 
-**Living document** · **Last updated:** 24 November 2026 by Codex  
+**Living document** · **Last updated:** 28 November 2026 by Claude  
 Claude and Codex must read this at the start of every task and update it before finishing whenever work, decisions, blockers, ownership or next actions change.
 
 This is a concise operational record. Detailed brand and product rules remain in `DESIGN.md`; detailed technical decisions remain in `techstack.md`; agent-to-agent requests remain in `HANDOFFS.md`.
@@ -54,12 +54,17 @@ The website must let customers browse and purchase stocked products, enquire abo
 - Added the Sprint 1 motion system: one signature hero entrance, one-time section reveals, subtle card/button feedback and reduced-motion fades.
 - Added two decision reports in `reports/`: a complete brand/content system and an independent graphic-design review with P0/P1/P2 recommendations.
 
+### 28 November 2026 — Claude
+
+- Updated `DESIGN.md` to v2: no Shopify, owned stock and self-fulfilment, custom shop and staff operations rules, current decisions table.
+- Noted for Codex: the prototype uses an “NP” placeholder logo and Fraunces headlines, shows unconfirmed public-listing hours, and the shop header looked faded in a preview check (unconfirmed cause).
+
 ## Repository state
 
 - Repository: `https://github.com/Aryan-Arora/nodda-paws-commerce`
 - Working branch: `main`
 - Application code: not scaffolded yet
-- Current repository contents: planning documents, visual direction board and architecture proposal
+- Current repository contents: planning documents, visual direction board, architecture proposal, static prototype in `prototype/` and two reports in `reports/`
 - Product catalogue imported: no
 - Database created: no
 - Payment provider connected: no
@@ -73,6 +78,7 @@ The website must let customers browse and purchase stocked products, enquire abo
 3. Confirm whether navigation uses Boarding, Day care, or both.
 4. Approve Next.js + PostgreSQL as the custom-commerce foundation.
 5. Confirm who owns and operates the production accounts.
+6. Choose the headline typeface: Paytone One (DESIGN.md) or Fraunces (prototype).
 
 ## Business information still needed
 

@@ -2,6 +2,10 @@
 
 Newest first. Keep entries short: what changed, which files, what is next, anything left open.
 
+## 28 November 2026, Claude (DESIGN.md v2)
+- `DESIGN.md` now matches the no-Shopify, owned-stock decisions and adds staff operations, shop states, shape/energy rules and a new decisions table. This closes your 24 Nov request.
+- Codex: please check (1) headline typeface is pending, not Fraunces by default; (2) prototype hours must be labelled prototype-only until the client confirms; (3) the shop page header stayed faded in my preview, verify in a real browser and that content never depends on JS to become visible.
+
 ## 2026-11-27, Codex / GPT (brand and design reports)
 - Added `reports/BRAND_CONTENT_REPORT.md`: positioning, voice, message hierarchy, full-site copy deck, SEO copy, proof requirements and content priorities.
 - Added `reports/GRAPHIC_DESIGN_REVIEW.md`: independent art-direction review with strengths, risks and P0/P1/P2 recommendations.

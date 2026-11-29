@@ -2,6 +2,13 @@
 
 Newest first. Keep entries short: what changed, which files, what is next, anything left open.
 
+## 29 November 2026, Codex / GPT (complete front-end demo)
+- Built the strict TypeScript Next.js application in `web/` while leaving `prototype/` untouched.
+- Added every required route, 36 demo products, typed mock services, local SVG placeholder art, storefront/cart/checkout/order flows, service enquiries and browser-local staff operations.
+- Verified: lint, strict type check, production build, 8 unit tests, 8 Playwright desktop/mobile checks, axe serious/critical scan and no horizontal overflow at 320, 375, 390, 430, 768, 1024, 1280 and 1440px.
+- Still open: real assets/catalogue, service rules, hours, shipping/returns/tax/payment decisions, manual 200% zoom and real-device screen-reader pass, and deployed Core Web Vitals.
+- Run with `cd web && npm install && npm run dev`; demo mode is controlled by `.env.example`.
+
 ## 29 November 2026, Claude (front-end build prompt)
 - Added `prompts/GPT_FRONTEND_PROMPT.md`: full brief for GPT to audit and build the complete front-end in `web/` with mock data and placeholder art. Aryan sends it to GPT.
 - Claude will not edit the repo while GPT runs it.

@@ -1,6 +1,6 @@
 # Nodda Paws commerce: shared project context
 
-**Living document** · **Last updated:** 28 November 2026 by Claude  
+**Living document** · **Last updated:** 29 November 2026 by Codex
 Claude and Codex must read this at the start of every task and update it before finishing whenever work, decisions, blockers, ownership or next actions change.
 
 This is a concise operational record. Detailed brand and product rules remain in `DESIGN.md`; detailed technical decisions remain in `techstack.md`; agent-to-agent requests remain in `HANDOFFS.md`.
@@ -63,8 +63,8 @@ The website must let customers browse and purchase stocked products, enquire abo
 
 - Repository: `https://github.com/Aryan-Arora/nodda-paws-commerce`
 - Working branch: `main`
-- Application code: not scaffolded yet
-- Current repository contents: planning documents, visual direction board, architecture proposal, static prototype in `prototype/` and two reports in `reports/`
+- Application code: complete front-end demo scaffolded in `web/`
+- Current repository contents: planning documents, reference prototype, reports and a strict TypeScript Next.js App Router demo in `web/`
 - Product catalogue imported: no
 - Database created: no
 - Payment provider connected: no
@@ -101,15 +101,17 @@ The website must let customers browse and purchase stocked products, enquire abo
 
 ## Current delivery phase
 
-**Phase 0 — Lock the project foundation.** See `BUILD_PLAN.md`.
+**Phase 2 — Front-end experience demo substantially complete.** See `BUILD_PLAN.md`.
 
-Phase 0 is not complete. Visual direction, framework, service naming and production account ownership still need approval.
+The mission brief approved Next.js for the front-end and authorised Phase 2 to continue with documented defaults. Production providers, service naming and account ownership remain open.
 
 Aryan has approved the broad sequencing: frontend design first, backend foundation in Phase 3 and working catalogue/inventory backend in Phase 4. “Frontend first” means an approved high-fidelity prototype with realistic mock data, not a disconnected production frontend that later needs to be rebuilt around the data model.
 
 Design Sprint 1 has started as reversible prototype work while remaining Phase 0/1 business facts stay open. The active visual direction is **playful-premium neighbourhood pet store**, deliberately leaning playful: bright sun yellow, sky blue and pink character moments, outlined cards, rounded controls and Noddy-led details. Premium quality comes from editorial Fraunces typography, generous spacing, disciplined commerce grids and restrained motion—not from muted or monochrome styling. Prototype placeholders are explicitly labelled and cannot ship to production.
 
 The current prototype now includes a session-only Noddy loading animation, a nine-card responsive catalogue, category navigation, working catalogue filters and empty state, product search, quick-add controls, a session-persistent cart drawer with quantity/removal controls, fulfilment assurances, and a sourced public-reputation section. Checkout remains visibly disabled until real catalogue, inventory, order and payment systems exist. Product names, media and prices remain explicit catalogue previews until client inventory arrives.
+
+The new `web/` application supersedes the static prototype for active front-end work while keeping `prototype/` untouched. It provides all required customer, service, policy, staff and system routes, 36 demo products, typed mock-service boundaries, local SVG art, URL-synchronised catalogue controls, cross-tab cart, three-state mock checkout, browser-local order/staff workflows, noindex demo mode, sitemap/robots, unit tests, Playwright flows and automated accessibility/layout checks.
 
 The approved working content direction is “a cheerful neighbourhood pet place that takes the work seriously.” The recommended master message is **“Good things for pets. Good people to ask.”** The independent design review found the concept distinctive but identified competing historical style layers in `prototype/styles.css`. Before expanding the interface, consolidate one visual system, lock typography, resolve complete product-card states and audit mobile sticky layers. Real Noddy, product, grooming and reel assets remain the largest expected visual-quality improvement.
 

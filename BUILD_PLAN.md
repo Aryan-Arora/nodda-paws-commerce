@@ -1,7 +1,7 @@
 # Nodda Paws commerce: phased build plan
 
 **Living delivery plan** · **Created:** 24 November 2026 by Codex  
-**Status:** proposed for Aryan and Claude  
+**Status:** Phase 2 front-end demo implemented; production phase gates remain open
 Read with `DESIGN.md`, `techstack.md` and `context.md`.
 
 ## Outcome
@@ -38,6 +38,8 @@ Aryan has chosen a frontend-first sequence:
 3. Build the real catalogue and inventory backend in Phase 4.
 
 The Phase 2 frontend uses realistic mock data and covers all transactional states. It is a design/prototype contract, not a separate production codebase. Production components are connected to the real schema from Phase 3 onward to avoid rebuilding the storefront.
+
+**29 November 2026 implementation note:** The reusable Phase 2 Next.js front-end now lives in `web/`. It covers the required customer, service, content, policy, staff and system routes with typed browser-local mocks. This does not satisfy the Phase 0/1 business gates or authorise backend, payment, shipping or deployment work.
 
 ---
 

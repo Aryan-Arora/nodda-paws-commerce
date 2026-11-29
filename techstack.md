@@ -1,6 +1,6 @@
 # Nodda Paws commerce: technical stack
 
-**Living document** · **Last updated:** 28 November 2026 by Claude (status wording only)  
+**Living document** · **Last updated:** 29 November 2026 by Codex
 Read this before making architecture or implementation decisions. Update it in the same commit whenever the stack, provider choice, deployment model or technical constraint changes.
 
 ## Decision status
@@ -11,7 +11,7 @@ Read this before making architecture or implementation decisions. Update it in t
 | Stock ownership | Nodda Paws owns and manages its stock | **Locked by Aryan** |
 | Fulfilment | Nodda Paws packs and ships orders | **Locked by Aryan** |
 | Visual system | Birthday Poster for brand/discovery, Cosy Catalogue discipline for shopping, one controlled community section | Recommended; visual direction still needs Aryan's formal approval |
-| Web framework | Next.js with TypeScript | Proposed by Codex; recorded in `DESIGN.md` (28 Nov), awaiting Aryan's approval |
+| Web framework | Next.js 16 App Router with strict TypeScript | **Approved for the front-end mission and implemented in `web/`** |
 | Database | PostgreSQL | Proposed |
 | Managed backend | Supabase for PostgreSQL, staff authentication and product-image storage | Candidate; account and cost approval `[OPEN]` |
 | Payments | Provider adapter; Razorpay is the leading candidate | `[OPEN]` pending client merchant setup |
@@ -93,6 +93,16 @@ Store money as integer paise. Order items snapshot purchased names, SKUs, varian
 - Product weights and package dimensions are required before automated rates or labels.
 
 ## Frontend design implementation
+
+### Implemented demo foundation
+
+- Next.js App Router, React 19 and strict TypeScript.
+- One global token-based CSS system; no component library or motion dependency.
+- Typed service boundaries with browser-local mock implementations.
+- Playwright desktop/mobile flows plus axe accessibility checks.
+- Node unit tests for money, cart, stock and validation.
+- `NEXT_PUBLIC_DEMO_MODE` controls the global demo notice and noindex behaviour.
+- `NEXT_PUBLIC_HEADLINE_STYLE=fraunces` enables the demo-only headline comparison; Paytone One is the default.
 
 ### Brand and discovery
 

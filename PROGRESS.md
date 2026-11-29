@@ -6,20 +6,23 @@
 
 - [x] Read the repository rules, design source of truth, build plan, reports and prototype.
 - [x] Audited the existing prototype and translated the mission brief into an implementation plan.
+- [x] Scaffolded the strict TypeScript Next.js application in web/.
+- [x] Built one token-based visual system and local art-directed SVG placeholder system.
+- [x] Added 36 demo products behind typed service interfaces.
+- [x] Implemented all required storefront, service, brand, guide, policy, staff and system routes.
+- [x] Implemented search, URL-synced filters, sort, product variants, cross-tab cart, checkout outcomes, order tracking, enquiries and staff operations.
+- [x] Verified lint, strict type check, production build, 8 unit tests and 8 end-to-end checks.
 
 ## In progress
 
-- [ ] Scaffold the strict TypeScript Next.js application in `web/`.
-- [ ] Build the token-based design system, mock service layer and art-directed placeholder system.
-- [ ] Implement all customer, service, policy, staff and system routes.
-- [ ] Implement catalogue, cart, checkout, enquiry and staff-demo interactions.
-- [ ] Add automated tests, run accessibility checks and verify production build.
+- [ ] Replace placeholders and demo data when approved client assets and catalogue arrive.
+- [ ] Measure production Core Web Vitals in a deployed, representative environment.
 
 ## Next
 
-1. Commit the audit and scaffold as independently usable milestones.
-2. Build commerce flows before secondary content and staff tools.
-3. Test desktop and mobile, then repeat the audit and record measured results.
+1. Review the local demo with Aryan and collect design/content changes.
+2. Replace slots from web/ASSETS.md when approved assets arrive.
+3. Confirm operations before connecting backend providers.
 
 ## Open business inputs
 

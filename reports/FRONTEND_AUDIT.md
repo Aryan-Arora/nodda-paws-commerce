@@ -51,15 +51,15 @@ The static prototype proves the brand direction and a few interactions, but it i
 
 ## Design audit
 
-- [ ] Replace successive theme overrides with one token system declared once.
-- [ ] Lock type roles: Paytone One token for campaign headlines, DM Sans for body/UI, Fraunces Italic for captions; provide a demo-only comparison switch.
-- [ ] Use cream as the main surface, yellow as the primary brand action, sky blue as support and pink below roughly 5%.
-- [ ] Standardise borders, radii, hard shadows, spacing, breakpoints, layers and motion.
-- [ ] Replace striped placeholders with local art-directed SVG scenes and centralise asset replacement.
+- [x] Replace successive theme overrides with one token system declared once.
+- [x] Lock type roles: Paytone One token for campaign headlines, DM Sans for body/UI, Fraunces Italic for captions; provide a demo-only comparison switch.
+- [x] Use cream as the main surface, yellow as the primary brand action, sky blue as support and pink below roughly 5%.
+- [x] Standardise borders, radii, hard shadows, spacing, breakpoints, layers and motion.
+- [x] Replace striped placeholders with local art-directed SVG scenes and centralise asset replacement.
 - [ ] Alternate high- and low-energy homepage sections instead of decorating every component.
-- [ ] Finalise all product-card states and keep the catalogue grid aligned.
-- [ ] Shorten the mobile hero and formalise sticky-header, toolbar, drawer and mobile-action-bar layers.
-- [ ] Use one rare hero motion; use only feedback/spatial transitions elsewhere, with reduced-motion fallbacks.
+- [x] Finalise all product-card states and keep the catalogue grid aligned.
+- [x] Shorten the mobile hero and formalise sticky-header, toolbar, drawer and mobile-action-bar layers.
+- [x] Use one rare hero motion; use only feedback/spatial transitions elsewhere, with reduced-motion fallbacks.
 
 ## Functional audit
 
@@ -111,23 +111,23 @@ The static prototype proves the brand direction and a few interactions, but it i
 
 ### P0 — foundation and complete buying flow
 
-- [ ] Strict TypeScript Next.js scaffold and one design system.
-- [ ] Typed mock catalogue/inventory/cart/checkout/order/content/staff interfaces.
-- [ ] Responsive shared shell, navigation, demo notice and placeholder art.
-- [ ] Shop, collection, product, search, cart, checkout and order-status flows.
-- [ ] Accessibility foundations and mobile sticky-layer system.
+- [x] Strict TypeScript Next.js scaffold and one design system.
+- [x] Typed mock catalogue/inventory/cart/checkout/order/content/staff interfaces.
+- [x] Responsive shared shell, navigation, demo notice and placeholder art.
+- [x] Shop, collection, product, search, cart, checkout and order-status flows.
+- [x] Accessibility foundations and mobile sticky-layer system.
 
 ### P1 — complete site and operations demo
 
-- [ ] Homepage, services, brand, offer, gift-box, guide and policy routes.
-- [ ] Enquiry forms, map/reel disclosure interactions and honest demo states.
-- [ ] Staff product, inventory and order flows with same-browser storefront updates.
-- [ ] Unit, end-to-end and automated accessibility tests.
+- [x] Homepage, services, brand, offer, gift-box, guide and policy routes.
+- [x] Enquiry forms, map/reel disclosure interactions and honest demo states.
+- [x] Staff product, inventory and order flows with same-browser storefront updates.
+- [x] Unit, end-to-end and automated accessibility tests.
 
 ### P2 — polish and verification
 
-- [ ] Visual QA at all required widths.
+- [x] Automated visual/layout QA at all required widths.
 - [ ] Contrast, keyboard, zoom and reduced-motion passes.
 - [ ] SEO/structured-data review and performance measurement.
-- [ ] Final audit, shared-context update and truthful handoff.
+- [x] Final audit, shared-context update and truthful handoff.
 

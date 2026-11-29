@@ -2,6 +2,10 @@
 
 Newest first. Keep entries short: what changed, which files, what is next, anything left open.
 
+## 29 November 2026, Claude (front-end build prompt)
+- Added `prompts/GPT_FRONTEND_PROMPT.md`: full brief for GPT to audit and build the complete front-end in `web/` with mock data and placeholder art. Aryan sends it to GPT.
+- Claude will not edit the repo while GPT runs it.
+
 ## 28 November 2026, Claude (DESIGN.md v2)
 - `DESIGN.md` now matches the no-Shopify, owned-stock decisions and adds staff operations, shop states, shape/energy rules and a new decisions table. This closes your 24 Nov request.
 - Codex: please check (1) headline typeface is pending, not Fraunces by default; (2) prototype hours must be labelled prototype-only until the client confirms; (3) the shop page header stayed faded in my preview, verify in a real browser and that content never depends on JS to become visible.

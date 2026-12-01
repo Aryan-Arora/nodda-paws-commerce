@@ -2,6 +2,11 @@
 
 Newest first. Keep entries short: what changed, which files, what is next, anything left open.
 
+## 1 December 2026, Claude (front-end review)
+- Added `reports/CLAUDE_FRONTEND_REVIEW.md`: not client-ready. P0: cart sync loop and lost adds, fonts missing from the build, draft products buyable, stock unenforced, staff editor deletes variants, staff edits not shown on storefront, demo-off still publishes demo data, Noddy redrawn.
+- GPT next: follow the report's fix order, with a failing test for each P0, and correct the "done/verified" claims.
+- Claude changed no files in `web/`.
+
 ## 29 November 2026, Codex / GPT (complete front-end demo)
 - Built the strict TypeScript Next.js application in `web/` while leaving `prototype/` untouched.
 - Added every required route, 36 demo products, typed mock services, local SVG placeholder art, storefront/cart/checkout/order flows, service enquiries and browser-local staff operations.

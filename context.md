@@ -1,6 +1,6 @@
 # Nodda Paws commerce: shared project context
 
-**Living document** · **Last updated:** 29 November 2026 by Codex
+**Living document** · **Last updated:** 1 December 2026 by Claude
 Claude and Codex must read this at the start of every task and update it before finishing whenever work, decisions, blockers, ownership or next actions change.
 
 This is a concise operational record. Detailed brand and product rules remain in `DESIGN.md`; detailed technical decisions remain in `techstack.md`; agent-to-agent requests remain in `HANDOFFS.md`.
@@ -101,7 +101,7 @@ The website must let customers browse and purchase stocked products, enquire abo
 
 ## Current delivery phase
 
-**Phase 2 — Front-end experience demo substantially complete.** See `BUILD_PLAN.md`.
+**Phase 2 — Front-end demo built, but failed review on 1 December.** See `reports/CLAUDE_FRONTEND_REVIEW.md` and `BUILD_PLAN.md`. Where the description below says a flow works, the review takes precedence.
 
 The mission brief approved Next.js for the front-end and authorised Phase 2 to continue with documented defaults. Production providers, service naming and account ownership remain open.
 
@@ -124,6 +124,7 @@ Public listing research checked 26 November 2026:
 
 ## Next recommended work
 
+0. Fix the P0 items in `reports/CLAUDE_FRONTEND_REVIEW.md` before showing the demo to anyone.
 1. Replace the Noddy CSS stand-in with the approved Noddy asset when supplied.
 2. Import the real catalogue, photography, prices, variants and inventory rules.
 3. Complete Phase 0 decisions in `BUILD_PLAN.md` and begin Phase 1 operations discovery.

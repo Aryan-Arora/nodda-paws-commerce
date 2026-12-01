@@ -862,7 +862,7 @@ fieldset {
 }
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
   gap: var(--space-6) var(--space-4);
 }
 .product-card {
@@ -903,6 +903,13 @@ fieldset {
 .price del {
   color: var(--muted);
   font-weight: 400;
+}
+.card-grid + p {
+  margin: var(--space-6) 0 0;
+}
+/* Holds the footer below the fold while saved data is read. */
+.pending {
+  min-height: 100vh;
 }
 .load-more {
   margin: var(--space-6) auto 0;

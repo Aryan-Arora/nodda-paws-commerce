@@ -1,18 +1,20 @@
 # Nodda Paws asset replacement manifest
 
-All current images are locally rendered SVG placeholders from `src/components/PlaceholderArt.tsx`. Replacing the art component or its keyed scene is a one-file change. Every slot is marked “placeholder” in demo mode.
+Current pictures are drawings from `src/components/PlaceholderArt.tsx`, chosen by `scene`. They
+appear only in demo mode, marked "placeholder". With demo mode off the slot renders nothing, so
+real photographs must be added before launch. Each slot is one component use to replace.
 
-| Slot/key | Ratio | Minimum real size | Real asset requirement |
-|---|---:|---:|---|
-| `noddy` | 4:5 | 1200×1500 | Approved Noddy portrait or clean cut-out, eye contact, room around ears; never redraw the logo |
-| `hero-shop` | 4:3 | 1600×1200 | Warm shop interior with products and recognisable environment |
-| `grooming` | 4:5 | 1200×1500 | Calm real grooming process, hands and pet visible, permission confirmed |
-| `store` | 3:2 | 1800×1200 | Exterior or interior that helps visitors recognise the Tilak Nagar store |
-| `community` | 4:3 | 1600×1200 | Approved dated community-drive photograph with context |
-| `collection-*` | 16:7 | 1920×840 | Product-led seasonal collection photograph, copy-safe area included |
-| `product-{id}` | 4:5 | 1200×1500 | Consistent packshot on a clean background; front view |
-| `product-{id}-alt` | 4:5 | 1200×1500 | Detail, scale or approved on-pet view |
-| `reel-*` | 9:16 | 1080×1920 | Approved reel poster frame; public embed URL supplied separately |
+| Scene / slot | Where | Ratio | Minimum real size | Real asset requirement |
+|---|---|---:|---:|---|
+| `noddy` | Home hero, About | 1:1, 4:3 | 1600×1600 | Approved Noddy portrait; never redraw Noddy or the logo |
+| product (by category) | Cards, product page, bag | 4:5 | 1200×1500 | Consistent packshot, front view |
+| product `detail` view | Product page | 4:5 | 1200×1500 | Detail, scale or approved on-pet view |
+| `grooming` | Home, Grooming | 4:3 | 1600×1200 | Real grooming moment, permission confirmed |
+| `boarding` | Boarding | 4:3 | 1600×1200 | Real space where pets stay, if offered |
+| `daycare` | Day care | 4:3 | 1600×1200 | Real daytime care, if offered |
+| `community` | Home, Gift box | 4:3, 4:5 | 1600×1200 | Donation drive photograph; gift box when real |
+| Logo | Header (`LOGO` circle) | 1:1 | 512×512 | Original client file, unchanged |
+| Reels | `siteConfig.reels` | 9:16 | n/a | Public reel links and captions; they load only on tap |
 
 ## Delivery rules
 

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { categories, colours, inCollection, WINTER } from "@/lib/catalogue";
 import { filterProducts, priceBands, type Filters } from "@/lib/filters";
 import { shopStore, useStore } from "@/lib/store";
@@ -11,14 +11,26 @@ const PAGE = 12;
 const sizeOrder = ["XS", "S", "M", "L", "XL"];
 const filterKeys = ["q", "pet", "size", "colour", "price", "availability", "sort"] as const;
 
-export function CatalogueBrowser({
-  collection,
-  searchFirst = false,
-}: {
-  collection?: string;
-  searchFirst?: boolean;
-}) {
-  const params = useSearchParams();
+type Props = { collection?: string; searchFirst?: boolean };
+
+/**
+ * The fallback is the unfiltered catalogue, so products are in the server HTML and nothing
+ * jumps when the filters in the address are read.
+ */
+export function CatalogueBrowser(props: Props) {
+  return (
+    <Suspense fallback={<CatalogueView {...props} address="" />}>
+      <WithParams {...props} />
+    </Suspense>
+  );
+}
+
+function WithParams(props: Props) {
+  return <CatalogueView {...props} address={useSearchParams().toString()} />;
+}
+
+function CatalogueView({ collection, searchFirst = false, address }: Props & { address: string }) {
+  const params = new URLSearchParams(address);
   const router = useRouter();
   const pathname = usePathname();
   const { products } = useStore(shopStore);

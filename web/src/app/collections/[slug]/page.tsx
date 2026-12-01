@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { ShopClosed } from "@/components/CartContents";
 import { CatalogueBrowser } from "@/components/CatalogueBrowser";
 import { collections } from "@/lib/catalogue";
@@ -33,9 +32,7 @@ export default async function Collection({ params }: Props) {
       </div>
       <div className="shell">
         {demoMode ? (
-          <Suspense fallback={<p>Loading products…</p>}>
-            <CatalogueBrowser key={collection.slug} collection={collection.slug} />
-          </Suspense>
+          <CatalogueBrowser key={collection.slug} collection={collection.slug} />
         ) : (
           <ShopClosed />
         )}

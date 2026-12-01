@@ -48,12 +48,13 @@ export function CheckoutFlow() {
   }, [step]);
 
   if (!demoMode) return <ShopClosed />;
-  if (!hydrated) return <p>Opening checkout…</p>;
+  if (!hydrated) return <p className="pending">Opening checkout…</p>;
 
   const review = reviewCart(lines, products);
   const deliverable = demoDeliverable(address.pin);
   const chosen: ShippingMethod = deliverable ? method : "pickup";
-  const totals = quote(review.subtotalPaise, chosen, code);
+  // Delivery is only priced once the address is in and the method can be chosen.
+  const totals = quote(review.subtotalPaise, step ? chosen : "pickup", code);
 
   if (!lines.length && !busy)
     return (
@@ -289,8 +290,8 @@ export function CheckoutFlow() {
           <span>{money(totals.subtotalPaise)}</span>
         </div>
         <div className="summary-row">
-          <span>{chosen === "delivery" ? "Delivery" : "Pickup"}</span>
-          <span>{money(totals.shippingPaise)}</span>
+          <span>{step && chosen === "pickup" ? "Pickup" : "Delivery"}</span>
+          <span>{step ? money(totals.shippingPaise) : "Next step"}</span>
         </div>
         {totals.discountPaise ? (
           <div className="summary-row">
@@ -299,7 +300,7 @@ export function CheckoutFlow() {
           </div>
         ) : null}
         <div className="summary-row cart-total">
-          <span>Total</span>
+          <span>{step ? "Total" : "Items total"}</span>
           <span>{money(totals.totalPaise)}</span>
         </div>
         <Link href="/cart">Edit bag</Link>

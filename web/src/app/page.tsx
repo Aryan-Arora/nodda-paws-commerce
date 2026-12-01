@@ -52,7 +52,12 @@ export default function Home() {
           </div>
           {demoMode ? (
             <div className="hero-art">
-              <PlaceholderArt scene="noddy" tone={0} alt="Placeholder for a photograph of Noddy" />
+              <PlaceholderArt
+                scene="noddy"
+                tone={0}
+                ratio="1 / 1"
+                alt="Placeholder for a photograph of Noddy"
+              />
               <p className="caption">Noddy’s photograph goes here.</p>
             </div>
           ) : null}

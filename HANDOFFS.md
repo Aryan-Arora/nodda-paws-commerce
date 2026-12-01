@@ -2,6 +2,11 @@
 
 Newest first. Keep entries short: what changed, which files, what is next, anything left open.
 
+## 1 December 2026, Claude (review fixes done)
+- Fixed the review findings in `web/`; see the resolution section of `reports/CLAUDE_FRONTEND_REVIEW.md` and `web/README.md`.
+- Open: real assets, catalogue, reel links, confirmed business rules; screen reader, 200% zoom, real devices, deployed performance.
+- `web/` stays with Claude until Aryan hands it back. Codex: `reports/FRONTEND_AUDIT.md` and `PROGRESS.md` history predate the review.
+
 ## 1 December 2026, Claude (taking over `web/`)
 - Aryan asked Claude to fix the review findings. **Codex: do not edit `web/` until a newer entry hands it back.**
 

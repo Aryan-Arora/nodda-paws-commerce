@@ -101,7 +101,7 @@ The website must let customers browse and purchase stocked products, enquire abo
 
 ## Current delivery phase
 
-**Phase 2 — Front-end demo built, but failed review on 1 December.** See `reports/CLAUDE_FRONTEND_REVIEW.md` and `BUILD_PLAN.md`. Where the description below says a flow works, the review takes precedence.
+**Phase 2 — Front-end demo built, reviewed and fixed on 1 December.** See the resolution section of `reports/CLAUDE_FRONTEND_REVIEW.md`. Still unchecked: screen reader, 200% zoom, real devices and deployed performance.
 
 The mission brief approved Next.js for the front-end and authorised Phase 2 to continue with documented defaults. Production providers, service naming and account ownership remain open.
 
@@ -111,7 +111,7 @@ Design Sprint 1 has started as reversible prototype work while remaining Phase 0
 
 The current prototype now includes a session-only Noddy loading animation, a nine-card responsive catalogue, category navigation, working catalogue filters and empty state, product search, quick-add controls, a session-persistent cart drawer with quantity/removal controls, fulfilment assurances, and a sourced public-reputation section. Checkout remains visibly disabled until real catalogue, inventory, order and payment systems exist. Product names, media and prices remain explicit catalogue previews until client inventory arrives.
 
-The new `web/` application supersedes the static prototype for active front-end work while keeping `prototype/` untouched. It provides all required customer, service, policy, staff and system routes, 36 demo products, typed mock-service boundaries, local SVG art, URL-synchronised catalogue controls, cross-tab cart, three-state mock checkout, browser-local order/staff workflows, noindex demo mode, sitemap/robots, unit tests, Playwright flows and automated accessibility/layout checks.
+The `web/` application supersedes the static prototype (kept untouched). It has the customer, service, policy, staff and system routes, 36 demo products, one browser-stored catalogue, stock ledger and order flow that staff edits and the storefront share, a three-outcome mock checkout, and a demo-off mode that shows only verified facts.
 
 The approved working content direction is “a cheerful neighbourhood pet place that takes the work seriously.” The recommended master message is **“Good things for pets. Good people to ask.”** The independent design review found the concept distinctive but identified competing historical style layers in `prototype/styles.css`. Before expanding the interface, consolidate one visual system, lock typography, resolve complete product-card states and audit mobile sticky layers. Real Noddy, product, grooming and reel assets remain the largest expected visual-quality improvement.
 
@@ -124,7 +124,7 @@ Public listing research checked 26 November 2026:
 
 ## Next recommended work
 
-0. Fix the P0 items in `reports/CLAUDE_FRONTEND_REVIEW.md` before showing the demo to anyone.
+0. Aryan reviews the fixed demo (`cd web && npm run dev`).
 1. Replace the Noddy CSS stand-in with the approved Noddy asset when supplied.
 2. Import the real catalogue, photography, prices, variants and inventory rules.
 3. Complete Phase 0 decisions in `BUILD_PLAN.md` and begin Phase 1 operations discovery.

@@ -2,6 +2,24 @@
 
 **Reviewer:** Claude · **Date:** 1 December 2026 · **Reviewed:** `main` at `f67036e` (`web/`)
 
+## Resolution (1 December 2026, later)
+
+Claude fixed the findings below in `web/`. Verified: lint, type check, 21 unit tests, 26 browser
+runs (desktop and phone sizes, including 27 routes at eight widths and serious/critical axe checks)
+and 2 demo-off runs.
+
+- P0 1-9: fixed. The Noddy drawing is now a plain photo frame.
+- P1: fixed, with one limit: reels load on tap, but no public reel links are recorded, so the home
+  page links to Instagram instead.
+- P2: titles, canonicals (when a domain is set), business and breadcrumb structured data, field
+  errors, formatting, README and tests are done. Tap targets for controls were raised to 44px by
+  styling; not every inline text link was measured.
+- Local lab figures (phone profile, throttled, localhost): 155-159KB gzipped script, LCP under
+  0.8s, layout shift 0.09 at most on four routes. These are not field figures.
+- Technical change: `cacheComponents` and partial prefetching were turned off.
+
+The text below is the original review of `f67036e`.
+
 ## Verdict
 
 **Not ready to show a client, and not complete.** The routes exist and the project builds, but the buying flow is broken, the brand fonts never load, demo-off mode publishes invented data, and several items recorded as done are not.

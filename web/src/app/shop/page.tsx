@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { ShopClosed } from "@/components/CartContents";
 import { CatalogueBrowser } from "@/components/CatalogueBrowser";
 import { demoMode } from "@/lib/config";
@@ -17,15 +16,7 @@ export default function Shop() {
         <h1>Shop</h1>
         <p>Good things for good pets.</p>
       </div>
-      <div className="shell">
-        {demoMode ? (
-          <Suspense fallback={<p>Loading products…</p>}>
-            <CatalogueBrowser />
-          </Suspense>
-        ) : (
-          <ShopClosed />
-        )}
-      </div>
+      <div className="shell">{demoMode ? <CatalogueBrowser /> : <ShopClosed />}</div>
     </main>
   );
 }

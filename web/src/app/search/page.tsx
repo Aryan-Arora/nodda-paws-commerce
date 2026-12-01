@@ -19,10 +19,10 @@ export default function Search() {
         <h1>Search</h1>
       </div>
       <div className="shell">
-        <Suspense fallback={<p>Loading search…</p>}>
+        <Suspense>
           <SearchPages />
-          {demoMode ? <CatalogueBrowser searchFirst /> : <ShopClosed />}
         </Suspense>
+        {demoMode ? <CatalogueBrowser searchFirst /> : <ShopClosed />}
       </div>
     </main>
   );

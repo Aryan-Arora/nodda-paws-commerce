@@ -1,6 +1,6 @@
 # Nodda Paws commerce: technical stack
 
-**Living document** · **Last updated:** 29 November 2026 by Codex
+**Living document** · **Last updated:** 1 December 2026 by Claude
 Read this before making architecture or implementation decisions. Update it in the same commit whenever the stack, provider choice, deployment model or technical constraint changes.
 
 ## Decision status
@@ -98,9 +98,11 @@ Store money as integer paise. Order items snapshot purchased names, SKUs, varian
 
 - Next.js App Router, React 19 and strict TypeScript.
 - One global token-based CSS system; no component library or motion dependency.
-- Typed service boundaries with browser-local mock implementations.
+- Rules (cart, orders, stock, validation) as pure functions in `src/lib`, with a browser-storage store a real backend will replace.
+- Fonts self-hosted through `next/font`. Cache Components and partial prefetching are off: the demo does not need them.
+- Prettier for formatting.
 - Playwright desktop/mobile flows plus axe accessibility checks.
-- Node unit tests for money, cart, stock and validation.
+- Node unit tests for money, cart, orders, stock, validation, filters, offers and CSV; a separate demo-off browser run.
 - `NEXT_PUBLIC_DEMO_MODE` controls the global demo notice and noindex behaviour.
 - `NEXT_PUBLIC_HEADLINE_STYLE=fraunces` enables the demo-only headline comparison; Paytone One is the default.
 

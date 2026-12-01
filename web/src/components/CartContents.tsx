@@ -60,7 +60,7 @@ export function CartContents({ compact = false }: { compact?: boolean }) {
   const code = useStore(codeStore);
   const hydrated = useHydrated();
   if (!demoMode) return <ShopClosed />;
-  if (!hydrated) return <p>Opening your bag…</p>;
+  if (!hydrated) return <p className="pending">Opening your bag…</p>;
 
   const review = reviewCart(lines, products);
   const totals = quote(review.subtotalPaise, "pickup", code);

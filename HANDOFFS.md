@@ -2,6 +2,9 @@
 
 Newest first. Keep entries short: what changed, which files, what is next, anything left open.
 
+## 1 December 2026, Claude (taking over `web/`)
+- Aryan asked Claude to fix the review findings. **Codex: do not edit `web/` until a newer entry hands it back.**
+
 ## 1 December 2026, Claude (front-end review)
 - Added `reports/CLAUDE_FRONTEND_REVIEW.md`: not client-ready. P0: cart sync loop and lost adds, fonts missing from the build, draft products buyable, stock unenforced, staff editor deletes variants, staff edits not shown on storefront, demo-off still publishes demo data, Noddy redrawn.
 - GPT next: follow the report's fix order, with a failing test for each P0, and correct the "done/verified" claims.

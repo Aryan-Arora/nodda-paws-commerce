@@ -17,7 +17,11 @@ export const siteConfig = {
 } as const;
 
 export const money = (paise: number) =>
-  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: paise % 100 ? 2 : 0 }).format(paise / 100);
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: paise % 100 ? 2 : 0,
+  }).format(paise / 100);
 
 export const phonePattern = /^[6-9]\d{9}$/;
 export const pinPattern = /^\d{6}$/;

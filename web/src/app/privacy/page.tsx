@@ -1,1 +1,5 @@
-import{PolicyPage}from"@/components/PolicyPage";import{policies}from"@/lib/content";export default function Page(){return <PolicyPage {...policies.privacy}/>}
+import { PolicyPage } from "@/components/PolicyPage";
+import { policies } from "@/lib/content";
+export default function Page() {
+  return <PolicyPage {...policies.privacy} />;
+}

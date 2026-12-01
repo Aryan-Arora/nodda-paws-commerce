@@ -1,29 +1,19 @@
 import type { MetadataRoute } from "next";
-import { demoProducts } from "@/lib/catalogue";
-import { guides } from "@/lib/content";
+import { collections } from "@/lib/catalogue";
+import { demoMode, siteUrl } from "@/lib/config";
+
+/** Only real, indexable pages. Empty until demo mode is off and a domain is set. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://www.noddapaws.example";
-  const routes = [
+  if (demoMode || !siteUrl) return [];
+  return [
     "",
     "/shop",
+    ...collections.map(({ slug }) => `/collections/${slug}`),
     "/grooming",
     "/boarding",
     "/day-care",
+    "/offers",
     "/about",
     "/contact",
-    "/offers",
-    "/gift-box",
-    "/guides",
-    "/shipping",
-    "/returns",
-    "/privacy",
-    "/terms",
-  ];
-  return [
-    ...routes.map((url) => ({ url: base + url, lastModified: new Date() })),
-    ...demoProducts
-      .filter((p) => p.status === "active")
-      .map((p) => ({ url: base + "/products/" + p.slug, lastModified: new Date() })),
-    ...guides.map((g) => ({ url: base + "/guides/" + g.slug, lastModified: new Date() })),
-  ];
+  ].map((path) => ({ url: `${siteUrl}${path}` }));
 }

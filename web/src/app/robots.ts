@@ -1,16 +1,14 @@
 import type { MetadataRoute } from "next";
-import { demoMode } from "@/lib/config";
+import { demoMode, siteUrl } from "@/lib/config";
+
 export default function robots(): MetadataRoute.Robots {
-  return demoMode
-    ? { rules: { userAgent: "*", disallow: "/" } }
-    : {
-        rules: [
-          {
-            userAgent: "*",
-            allow: "/",
-            disallow: ["/cart", "/checkout", "/orders/", "/search", "/staff/"],
-          },
-        ],
-        sitemap: "https://www.noddapaws.example/sitemap.xml",
-      };
+  if (demoMode) return { rules: { userAgent: "*", disallow: "/" } };
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/cart", "/checkout", "/orders/", "/search", "/staff/"],
+    },
+    sitemap: siteUrl ? `${siteUrl}/sitemap.xml` : undefined,
+  };
 }

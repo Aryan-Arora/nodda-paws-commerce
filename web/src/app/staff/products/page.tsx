@@ -1,15 +1,12 @@
-import { StaffNav } from "@/components/StaffNav";
 import { StaffProducts } from "@/components/StaffProducts";
-export default function Products() {
+
+export const metadata = { title: "Products | Staff demo" };
+
+export default function Page() {
   return (
-    <main id="main" className="staff-shell">
-      <StaffNav />
-      <section className="section">
-        <div className="shell">
-          <h1>Products</h1>
-          <StaffProducts />
-        </div>
-      </section>
-    </main>
+    <>
+      <h1>Products</h1>
+      <StaffProducts />
+    </>
   );
 }

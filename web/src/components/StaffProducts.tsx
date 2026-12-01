@@ -1,61 +1,64 @@
 "use client";
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { Product } from "@/lib/types";
-import { demoProducts } from "@/lib/catalogue";
-import { demoStorage } from "@/lib/services";
-import { money } from "@/lib/config";
+import { downloadCsv } from "@/lib/csv";
+import { totalStock } from "@/lib/filters";
+import { money } from "@/lib/money";
+import { unitPrice } from "@/lib/cart";
+import { shopStore, useHydrated, useStore } from "@/lib/store";
+
+const statusLabel = { active: "Published", draft: "Draft", discontinued: "Discontinued" };
+
 export function StaffProducts() {
-  const [products, setProducts] = useState<Product[]>(demoProducts);
-  useEffect(
-    () => setProducts(demoStorage.readLocal<Product[]>(demoStorage.PRODUCTS_KEY, demoProducts)),
-    [],
-  );
-  function exportCsv() {
-    const rows = [
-      ["SKU", "Name", "Status", "Price"],
-      ...products.map((p) => [p.variants[0]?.sku ?? "", p.name, p.status, String(p.pricePaise)]),
-    ];
-    const blob = new Blob([rows.map((r) => r.map((v) => JSON.stringify(v)).join(",")).join("\n")], {
-      type: "text/csv",
-    });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "nodda-demo-products.csv";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
+  const { products } = useStore(shopStore);
+  const hydrated = useHydrated();
+  if (!hydrated) return <p>Loading products…</p>;
+
+  const exportCsv = () =>
+    downloadCsv("nodda-demo-products.csv", [
+      ["Product", "Status", "Variant", "SKU", "Price (INR)", "Available"],
+      ...products.flatMap((product) =>
+        product.variants.map((variant) => [
+          product.name,
+          statusLabel[product.status],
+          variant.label,
+          variant.sku,
+          unitPrice(product, variant) / 100,
+          variant.stock,
+        ]),
+      ),
+    ]);
+
   return (
     <div className="stack">
       <div className="cluster">
         <Link className="button" href="/staff/products/new">
-          Create demo product
+          Create product
         </Link>
-        <button className="button secondary" onClick={exportCsv}>
+        <button className="button secondary" type="button" onClick={exportCsv}>
           Export CSV
         </button>
       </div>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Product list">
         <table>
           <thead>
             <tr>
-              <th>Product</th>
-              <th>Status</th>
-              <th>Price</th>
-              <th>Stock</th>
-              <th></th>
+              <th scope="col">Product</th>
+              <th scope="col">Status</th>
+              <th scope="col">Price</th>
+              <th scope="col">Stock</th>
+              <th scope="col">Variants</th>
             </tr>
           </thead>
           <tbody>
-            {products.map((p) => (
-              <tr key={p.id}>
-                <td>{p.name}</td>
-                <td>{p.status}</td>
-                <td>{money(p.pricePaise)}</td>
-                <td>{p.variants.reduce((s, v) => s + v.stock, 0)}</td>
-                <td>
-                  <Link href={"/staff/products/" + p.id}>Edit</Link>
-                </td>
+            {products.map((product) => (
+              <tr key={product.id}>
+                <th scope="row">
+                  <Link href={`/staff/products/${product.id}`}>{product.name}</Link>
+                </th>
+                <td>{statusLabel[product.status]}</td>
+                <td>{money(product.pricePaise)}</td>
+                <td>{totalStock(product)}</td>
+                <td>{product.variants.length}</td>
               </tr>
             ))}
           </tbody>

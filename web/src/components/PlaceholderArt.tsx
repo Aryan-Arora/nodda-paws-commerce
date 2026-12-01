@@ -1,117 +1,202 @@
 import { demoMode } from "@/lib/config";
-type Props = { scene: string; alt: string; className?: string; ratio?: string };
-const palette = ["#5395D0", "#FFC92B", "#FF8DBF", "#FFF6DC", "#0A0F1C"];
-function hash(value: string) {
-  return [...value].reduce((n, c) => n + c.charCodeAt(0), 0);
+import type { Category } from "@/lib/types";
+
+export type Scene =
+  | Category
+  | "noddy"
+  | "shop"
+  | "grooming"
+  | "boarding"
+  | "daycare"
+  | "community"
+  | "winter"
+  | "reel";
+
+type Props = {
+  scene: Scene;
+  alt: string;
+  tone?: number;
+  view?: "main" | "detail";
+  ratio?: string;
+  className?: string;
+};
+
+const grounds = ["#dceeff", "#fff0c2", "#ffe1ee", "#eef0e4", "#e9e6f7"];
+const fills = ["#5395d0", "#ffc92b", "#ff8dbf", "#2f4858", "#c96f4a"];
+const ink = "#0a0f1c";
+const paper = "#fffdf7";
+
+function Drawing({ scene, fill }: { scene: Scene; fill: string }) {
+  const line = { stroke: ink, strokeWidth: 6, strokeLinejoin: "round" as const };
+  switch (scene) {
+    case "clothing":
+      return (
+        <g {...line}>
+          <path fill={fill} d="M148 118h104l62 44-30 52-30-16v98H146v-98l-30 16-30-52z" />
+          <path fill={paper} d="M162 118c6 34 70 34 76 0z" />
+          <path fill="none" d="M146 272h108M146 236h108" strokeDasharray="2 14" />
+        </g>
+      );
+    case "walk":
+      return (
+        <g {...line} fill="none">
+          <path
+            stroke={fill}
+            strokeWidth="26"
+            d="M120 150c0-70 160-70 160 0v70c0 90-160 90-160 0z"
+          />
+          <path stroke={fill} strokeWidth="26" d="M125 205h150" />
+          <circle cx="200" cy="205" r="24" fill={paper} />
+          <path d="M200 88V62m-18 0h36" strokeLinecap="round" />
+        </g>
+      );
+    case "sleep":
+      return (
+        <g {...line}>
+          <ellipse cx="200" cy="230" rx="140" ry="76" fill={fill} />
+          <ellipse cx="200" cy="220" rx="96" ry="44" fill={paper} />
+          <path fill="none" d="M246 106h40l-40 42h40" />
+        </g>
+      );
+    case "play":
+      return (
+        <g {...line}>
+          <circle cx="200" cy="200" r="104" fill={fill} />
+          <path fill="none" stroke={paper} strokeWidth="14" d="M112 150c60 20 66 90 28 132" />
+          <path fill="none" stroke={paper} strokeWidth="14" d="M290 140c-62 14-72 88-34 134" />
+        </g>
+      );
+    case "care":
+    case "grooming":
+      return (
+        <g {...line}>
+          <rect x="96" y="150" width="150" height="56" rx="28" fill={fill} />
+          <path fill="none" d="M120 206v52m26-52v52m26-52v52m26-52v52m26-52v52" />
+          <path fill="none" d="m258 108 52 118m-4-118-52 118" />
+          <circle cx="248" cy="252" r="24" fill={paper} />
+          <circle cx="316" cy="252" r="24" fill={paper} />
+          <circle cx="106" cy="102" r="20" fill={paper} />
+          <circle cx="150" cy="82" r="11" fill={paper} />
+        </g>
+      );
+    case "treats":
+      return (
+        <g {...line}>
+          <rect x="132" y="132" width="136" height="166" rx="20" fill={paper} />
+          <rect x="146" y="100" width="108" height="32" rx="8" fill={fill} />
+          <path
+            fill={fill}
+            d="M168 200a14 14 0 0 1 14 20h36a14 14 0 1 1 18 18 14 14 0 1 1-18 18h-36a14 14 0 1 1-18-18 14 14 0 0 1 4-38z"
+          />
+        </g>
+      );
+    case "home":
+      return (
+        <g {...line}>
+          <path fill={fill} d="M92 190h216l-30 96H122z" />
+          <ellipse cx="200" cy="190" rx="108" ry="26" fill={paper} />
+          <circle cx="170" cy="188" r="10" fill={fill} />
+          <circle cx="204" cy="194" r="10" fill={fill} />
+          <circle cx="232" cy="184" r="10" fill={fill} />
+        </g>
+      );
+    case "shop":
+      return (
+        <g {...line}>
+          <rect x="76" y="150" width="248" height="164" fill={paper} />
+          <path
+            fill={fill}
+            d="M60 150 90 92h220l30 58c-12 30-44 30-56 0-12 30-44 30-56 0-12 30-44 30-56 0-12 30-44 30-56 0-12 30-44 30-56 0z"
+          />
+          <rect x="106" y="206" width="76" height="62" fill="#dceeff" />
+          <rect x="222" y="206" width="64" height="108" fill={fill} />
+        </g>
+      );
+    case "boarding":
+      return (
+        <g {...line}>
+          <path fill={paper} d="M96 188 200 100l104 88v122H96z" />
+          <path fill="none" strokeWidth="16" stroke={fill} d="M74 200 200 94l126 106" />
+          <path fill={ink} d="M166 310v-48a34 34 0 0 1 68 0v48z" />
+          <path fill={fill} d="M300 84a30 30 0 1 0 28 42 38 38 0 0 1-28-42z" />
+        </g>
+      );
+    case "daycare":
+      return (
+        <g {...line}>
+          <circle cx="292" cy="110" r="40" fill={fill} />
+          <path fill={paper} d="M60 300c40-80 130-80 170 0z" />
+          <circle cx="170" cy="214" r="34" fill={fill} />
+          <path fill="none" d="M92 150c24-30 52-30 76 0" strokeDasharray="4 16" />
+        </g>
+      );
+    case "community":
+      return (
+        <g {...line}>
+          <rect x="104" y="176" width="192" height="130" rx="10" fill={fill} />
+          <rect x="92" y="150" width="216" height="36" rx="8" fill={paper} />
+          <path
+            fill={paper}
+            d="M200 262c-60-34-40-74-16-66 9 3 16 14 16 14s7-11 16-14c24-8 44 32-16 66z"
+          />
+          <path fill="none" d="M170 112l14 20m46-20-14 20m-16-32v28" />
+        </g>
+      );
+    case "winter":
+      return (
+        <g {...line} fill="none">
+          <path d="M200 88v224M103 144l194 112M103 256l194-112" strokeLinecap="round" />
+          <path d="m172 104 28 26 28-26m-56 192 28-26 28 26" />
+          <circle cx="200" cy="200" r="38" fill={fill} />
+        </g>
+      );
+    case "reel":
+      return (
+        <g {...line}>
+          <circle cx="200" cy="200" r="76" fill={paper} />
+          <path fill={fill} d="m180 162 62 38-62 38z" />
+        </g>
+      );
+    case "noddy":
+      // A neutral photo frame. The mascot is never drawn or imitated (DESIGN.md section 6).
+      return (
+        <g {...line}>
+          <rect x="86" y="116" width="228" height="176" rx="14" fill={paper} />
+          <path fill={fill} d="m104 272 62-76 42 48 30-30 58 58z" />
+          <circle cx="258" cy="164" r="20" fill={fill} />
+        </g>
+      );
+  }
 }
-export function PlaceholderArt({ scene, alt, className = "", ratio = "4 / 5" }: Props) {
-  const n = hash(scene),
-    a = palette[n % 4],
-    b = palette[(n + 2) % 4],
-    dark = palette[4];
+
+/**
+ * Local stand-in art, replaced slot by slot (see ASSETS.md). With demo mode off nothing is
+ * rendered, because placeholders never ship to production.
+ */
+export function PlaceholderArt({
+  scene,
+  alt,
+  tone = 0,
+  view = "main",
+  ratio = "4 / 5",
+  className = "",
+}: Props) {
+  if (!demoMode) return null;
   return (
-    <figure
-      className={`art ${className}`}
-      style={{ aspectRatio: ratio }}
-      aria-label={alt}
-      role="img"
-    >
-      <svg viewBox="0 0 600 750" aria-hidden="true" focusable="false">
-        <rect width="600" height="750" fill={a} />
-        <circle cx="500" cy="110" r="125" fill={b} stroke={dark} strokeWidth="10" />
-        <path
-          d="M-40 620 Q160 430 330 590 T680 520 V800 H-40Z"
-          fill="#FFFDF7"
-          stroke={dark}
-          strokeWidth="10"
-        />
-        {scene.includes("noddy") ? (
-          <>
-            <path
-              d="M170 390 Q135 185 255 175 Q300 110 345 175 Q465 185 430 390 Q410 540 300 545 Q190 540 170 390Z"
-              fill="#fff"
-              stroke={dark}
-              strokeWidth="12"
-            />
-            <path
-              d="M190 260 Q115 205 145 135 Q235 145 255 225M410 260 Q485 205 455 135 Q365 145 345 225"
-              fill={dark}
-              stroke={dark}
-              strokeWidth="12"
-            />
-            <circle cx="255" cy="330" r="14" fill={dark} />
-            <circle cx="350" cy="330" r="14" fill={dark} />
-            <path
-              d="M270 385 Q300 410 330 385"
-              fill="none"
-              stroke={dark}
-              strokeWidth="12"
-              strokeLinecap="round"
-            />
-            <path d="M285 405 Q300 458 320 405" fill="#FF8DBF" stroke={dark} strokeWidth="7" />
-          </>
-        ) : scene.includes("groom") ? (
-          <>
-            <rect
-              x="150"
-              y="310"
-              width="300"
-              height="250"
-              rx="80"
-              fill="#fff"
-              stroke={dark}
-              strokeWidth="12"
-            />
-            <circle cx="240" cy="375" r="18" fill={dark} />
-            <circle cx="360" cy="375" r="18" fill={dark} />
-            <path
-              d="M240 455 Q300 500 360 455"
-              fill="none"
-              stroke={dark}
-              strokeWidth="12"
-              strokeLinecap="round"
-            />
-            <path
-              d="M105 250 l95 -70 30 45 -95 70M495 250 l-95 -70 -30 45 95 70"
-              fill="#FF8DBF"
-              stroke={dark}
-              strokeWidth="10"
-            />
-          </>
-        ) : (
-          <>
-            <rect
-              x="135"
-              y="250"
-              width="330"
-              height="310"
-              rx="55"
-              fill="#fff"
-              stroke={dark}
-              strokeWidth="12"
-            />
-            <path
-              d="M180 340 H420 M180 420 H420"
-              stroke={dark}
-              strokeWidth="12"
-              strokeLinecap="round"
-            />
-            <circle cx="225" cy="510" r="38" fill={b} stroke={dark} strokeWidth="10" />
-            <circle cx="375" cy="510" r="38" fill={a} stroke={dark} strokeWidth="10" />
-          </>
-        )}
-        <text
-          x="35"
-          y="710"
-          fontFamily="Arial,sans-serif"
-          fontSize="27"
-          fontWeight="700"
-          fill={dark}
-        >
-          {scene.replaceAll("-", " ").toUpperCase()}
-        </text>
+    <div className={`art ${className}`} style={{ aspectRatio: ratio }} role="img" aria-label={alt}>
+      <svg
+        viewBox={view === "detail" ? "90 90 220 220" : "40 40 320 320"}
+        preserveAspectRatio="xMidYMid meet"
+        style={{ background: grounds[tone % grounds.length] }}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <ellipse cx="200" cy="318" rx="130" ry="12" fill={ink} opacity="0.1" />
+        <Drawing scene={scene} fill={fills[tone % fills.length]} />
       </svg>
-      {demoMode ? <span className="art-marker">placeholder</span> : null}
-    </figure>
+      <span className="art-marker" aria-hidden="true">
+        placeholder
+      </span>
+    </div>
   );
 }

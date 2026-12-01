@@ -1,28 +1,58 @@
-import { BasicPage } from "@/components/BasicPage";
+import Link from "next/link";
+import { PlaceholderArt } from "@/components/PlaceholderArt";
+import { demoMode, siteConfig } from "@/lib/config";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/about",
+  "About Noddy and the store",
+  "Meet Nodda Paws, a pet shop and grooming studio in Tilak Nagar, West Delhi.",
+);
+
 export default function About() {
   return (
-    <BasicPage
-      eyebrow="Our story"
-      title="A neighbourhood place, hosted by Noddy."
-      intro="Nodda Paws brings its shop, care services and community moments together from Tilak Nagar."
-      scene="noddy-story"
-    >
-      <div className="split">
-        <div>
-          <h2>Warm in character. Clear in practice.</h2>
-          <p>
-            The brand is playful in headlines and honest in every practical detail. Real team and
-            shop stories will replace this demo once approved.
-          </p>
+    <main id="main">
+      <section className="section-tight blue-section">
+        <div className={demoMode ? "shell split" : "shell narrow"}>
+          <div>
+            <p className="eyebrow">About</p>
+            <h1>Noddy’s neighbourhood.</h1>
+            <p className="lede">
+              Nodda Paws is a pet store and grooming studio in Tilak Nagar, with Noddy as its host.
+            </p>
+            <p className="caption">{siteConfig.tagline}</p>
+          </div>
+          <PlaceholderArt
+            scene="noddy"
+            tone={1}
+            ratio="4 / 3"
+            alt="Placeholder for a photograph of Noddy"
+          />
         </div>
-        <div className="panel">
-          <h3>Past community moment</h3>
+      </section>
+      <section className="section">
+        <div className="shell narrow">
+          <h2>Birthday Donation Drive</h2>
           <p>
-            The dated Birthday Donation Drive with Seva Sarathi ran from 17–27 October. The year and
-            approved media remain to be confirmed before publishing.
+            From 17 to 27 October 2026, Nodda Paws ran a donation drive with Seva Sarathi to mark
+            Noddy’s birthday, with a donation box outside the store. The announcement offered each
+            donor a ₹99 Nodda Paws voucher. The drive has ended.
           </p>
+          <div className="cluster">
+            <a
+              className="button secondary"
+              href={siteConfig.instagram}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Follow along on Instagram
+            </a>
+            <Link className="button" href="/contact">
+              Visit us
+            </Link>
+          </div>
         </div>
-      </div>
-    </BasicPage>
+      </section>
+    </main>
   );
 }

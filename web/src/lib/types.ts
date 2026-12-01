@@ -9,6 +9,7 @@ export interface ProductVariant {
   size?: string;
   colour?: string;
   stock: number;
+  /** Overrides the product price when set. */
   pricePaise?: number;
 }
 
@@ -25,8 +26,6 @@ export interface Product {
   featured?: boolean;
   missingSecondImage?: boolean;
   variants: ProductVariant[];
-  colours: string[];
-  sizes: string[];
   tags: string[];
 }
 
@@ -35,6 +34,7 @@ export interface CartLine {
   productId: string;
   variantId: string;
   quantity: number;
+  /** Unit price the customer last saw, used to flag later changes. */
   addedPricePaise: number;
 }
 
@@ -49,35 +49,67 @@ export interface Address {
   pin: string;
 }
 
-export interface DemoOrder {
+export type ShippingMethod = "delivery" | "pickup";
+export type PaymentState = "paid" | "pending" | "failed";
+export type OrderStatus =
+  "Awaiting payment" | "Payment failed" | "New" | "Packing" | "Shipped" | "Delivered" | "Cancelled";
+
+/** A snapshot of what was bought, so later catalogue edits never change old orders. */
+export interface OrderItem {
+  productId: string;
+  variantId: string;
+  name: string;
+  variantLabel: string;
+  sku: string;
+  unitPricePaise: number;
+  quantity: number;
+}
+
+export interface Refund {
+  amountPaise: number;
+  reason: string;
+  at: string;
+}
+
+export interface OrderEvent {
+  at: string;
+  text: string;
+}
+
+export interface Order {
   token: string;
   id: string;
   createdAt: string;
-  status: "New" | "Packing" | "Shipped" | "Delivered" | "Cancelled";
-  payment: "success" | "pending" | "failed" | "refunded";
-  items: CartLine[];
+  status: OrderStatus;
+  payment: PaymentState;
+  shippingMethod: ShippingMethod;
+  items: OrderItem[];
   address: Address;
   subtotalPaise: number;
   shippingPaise: number;
   discountPaise: number;
-  tracking?: string;
+  tracking?: { courier: string; reference: string };
+  refunds: Refund[];
+  history: OrderEvent[];
 }
 
-export interface CatalogueService {
-  list(): Promise<Product[]>;
-  getBySlug(slug: string): Promise<Product | null>;
-  getById(id: string): Promise<Product | null>;
+export type MovementReason =
+  "receipt" | "reservation" | "sale" | "release" | "cancellation" | "return" | "correction";
+
+export interface Movement {
+  id: string;
+  at: string;
+  productId: string;
+  variantId: string;
+  sku: string;
+  /** Change to available stock. A sale of reserved stock is zero. */
+  change: number;
+  reason: MovementReason;
+  note?: string;
 }
 
-export interface CheckoutService {
-  placeOrder(input: Omit<DemoOrder, "id" | "token" | "createdAt" | "status">): Promise<DemoOrder>;
-}
-
-export interface ContentService {
-  getSetting(key: string): Promise<string | null>;
-}
-
-export interface StaffService {
-  saveProduct(product: Product): Promise<Product>;
-  updateOrder(token: string, patch: Partial<DemoOrder>): Promise<DemoOrder | null>;
+export interface StoreData {
+  products: Product[];
+  movements: Movement[];
+  orders: Order[];
 }

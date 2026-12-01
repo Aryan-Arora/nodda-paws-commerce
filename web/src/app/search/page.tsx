@@ -1,14 +1,27 @@
 import { Suspense } from "react";
-import { activeProducts } from "@/lib/catalogue";
+import { ShopClosed } from "@/components/CartContents";
 import { CatalogueBrowser } from "@/components/CatalogueBrowser";
+import { SearchPages } from "@/components/SearchPages";
+import { demoMode } from "@/lib/config";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/search",
+  "Search",
+  "Search Nodda Paws products and pages.",
+  false,
+);
+
 export default function Search() {
   return (
-    <main id="main" className="section">
+    <main id="main" className="calm">
+      <div className="shell page-head">
+        <h1>Search</h1>
+      </div>
       <div className="shell">
-        <p className="eyebrow">Search</p>
-        <h1>Find the good stuff.</h1>
         <Suspense fallback={<p>Loading search…</p>}>
-          <CatalogueBrowser products={activeProducts} />
+          <SearchPages />
+          {demoMode ? <CatalogueBrowser searchFirst /> : <ShopClosed />}
         </Suspense>
       </div>
     </main>

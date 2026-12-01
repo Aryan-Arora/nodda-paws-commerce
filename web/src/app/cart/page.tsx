@@ -1,10 +1,13 @@
 import { CartContents } from "@/components/CartContents";
-export default function Cart() {
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta("/cart", "Your bag", "Review the items in your bag.", false);
+
+export default function Page() {
   return (
-    <main id="main" className="section">
+    <main id="main" className="section calm">
       <div className="shell">
-        <p className="eyebrow">Your bag</p>
-        <h1>Ready when you are.</h1>
+        <h1>Your bag</h1>
         <CartContents />
       </div>
     </main>

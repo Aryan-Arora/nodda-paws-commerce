@@ -1,29 +1,30 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
-import { activeProducts } from "@/lib/catalogue";
+import { ShopClosed } from "@/components/CartContents";
 import { CatalogueBrowser } from "@/components/CatalogueBrowser";
-export const metadata: Metadata = {
-  title: "Shop pet essentials",
-  description:
-    "Browse the Nodda Paws front-end demo catalogue with product states, filters and stock-aware variants.",
-};
+import { demoMode } from "@/lib/config";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/shop",
+  "Shop pet essentials",
+  "Pet clothing, blankets and essentials from Nodda Paws in Tilak Nagar.",
+);
+
 export default function Shop() {
   return (
-    <main id="main">
-      <section className="section-tight blue-section">
-        <div className="shell">
-          <p className="eyebrow">The Nodda Paws shop</p>
-          <h1>Good things for good pets.</h1>
-          <p className="lede">
-            Browse clearly labelled demo products, compare options and exercise every shop state
-            before real catalogue data arrives.
-          </p>
-        </div>
-      </section>
+    <main id="main" className="calm">
+      <div className="shell page-head">
+        <h1>Shop</h1>
+        <p>Good things for good pets.</p>
+      </div>
       <div className="shell">
-        <Suspense fallback={<p>Loading catalogue controls…</p>}>
-          <CatalogueBrowser products={activeProducts} />
-        </Suspense>
+        {demoMode ? (
+          <Suspense fallback={<p>Loading products…</p>}>
+            <CatalogueBrowser />
+          </Suspense>
+        ) : (
+          <ShopClosed />
+        )}
       </div>
     </main>
   );

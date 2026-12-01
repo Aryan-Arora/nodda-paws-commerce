@@ -1,212 +1,276 @@
 import Link from "next/link";
-import { activeProducts } from "@/lib/catalogue";
-import { siteConfig } from "@/lib/config";
+import { FeaturedProducts } from "@/components/FeaturedProducts";
+import { OfferBoard } from "@/components/OfferBoard";
 import { PlaceholderArt } from "@/components/PlaceholderArt";
-import { ProductCard } from "@/components/ProductCard";
+import { TapToLoad } from "@/components/TapToLoad";
+import { WINTER } from "@/lib/catalogue";
+import { demoMode, siteConfig, telLink } from "@/lib/config";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = {
+  ...pageMeta(
+    "/",
+    "Pet shop and grooming in Tilak Nagar",
+    "Pet essentials, grooming and pet care from Nodda Paws in Tilak Nagar, West Delhi.",
+  ),
+  title: { absolute: "Nodda Paws | Pet shop and grooming in Tilak Nagar" },
+};
+
+const faqs: [string, string][] = [
+  ["Where is Nodda Paws?", `${siteConfig.address}.`],
+  [
+    "How do I book grooming?",
+    `Call ${siteConfig.phoneDisplay} or send a direct message to ${siteConfig.instagramHandle} on Instagram.`,
+  ],
+  [
+    "How do I ask about a product?",
+    `Message ${siteConfig.instagramHandle} on Instagram or call the store.`,
+  ],
+];
+
 export default function Home() {
+  const { ratingSnapshot: rating } = siteConfig;
   return (
     <main id="main">
       <section className="hero">
-        <div className="shell hero-grid">
+        <div className={demoMode ? "shell hero-grid" : "shell hero-grid solo"}>
           <div className="hero-copy">
-            <p className="eyebrow">Tilak Nagar · West Delhi</p>
+            <p className="eyebrow">Pet shop and grooming · Tilak Nagar, West Delhi</p>
             <h1>{siteConfig.message}</h1>
             <p className="lede">
-              Shop everyday favourites, discover new finds and speak to the Nodda Paws team about
-              grooming and care—all from our Tilak Nagar home.
+              Everyday pet essentials, grooming and a friendly team to ask, all in one neighbourhood
+              store.
             </p>
             <div className="cluster">
               <Link className="button dark" href="/shop">
-                Shop all
+                Shop
               </Link>
               <Link className="button secondary" href="/grooming">
-                Explore grooming
+                Book grooming
               </Link>
             </div>
-            <p className="caption">Noddy says: have a sniff around.</p>
           </div>
-          <div className="hero-art">
-            <PlaceholderArt scene="noddy-hero" alt="Approved Noddy portrait slot" />
-            <span className="hero-sticker">Noddy says hi</span>
-          </div>
+          {demoMode ? (
+            <div className="hero-art">
+              <PlaceholderArt scene="noddy" tone={0} alt="Placeholder for a photograph of Noddy" />
+              <p className="caption">Noddy’s photograph goes here.</p>
+            </div>
+          ) : null}
         </div>
       </section>
-      <section className="trust-strip">
+
+      <section className="trust-strip" aria-label="Visit and contact">
         <div className="shell trust-grid">
-          <div className="trust-item">
-            <span className="eyebrow">Visit</span>
-            <strong>{siteConfig.shortAddress}</strong>
+          <div>
+            <p className="eyebrow">Visit</p>
+            <p>{siteConfig.shortAddress}</p>
           </div>
-          <div className="trust-item">
-            <span className="eyebrow">Call</span>
-            <strong>{siteConfig.phoneDisplay}</strong>
+          <div>
+            <p className="eyebrow">Call</p>
+            <a href={telLink(siteConfig.phone)}>{siteConfig.phoneDisplay}</a>
+            <a href={telLink(siteConfig.secondaryPhone)}>{siteConfig.secondaryPhoneDisplay}</a>
           </div>
-          <div className="trust-item">
-            <span className="eyebrow">Public snapshot</span>
-            <strong>
-              {siteConfig.ratingSnapshot.value}/5 · {siteConfig.ratingSnapshot.count} reviews
-            </strong>
-            <span>Checked {siteConfig.ratingSnapshot.checked}</span>
-          </div>
-          <div className="trust-item">
-            <a className="button blue" href={siteConfig.maps} target="_blank" rel="noreferrer">
+          {demoMode ? (
+            <div>
+              <p className="eyebrow">Listed hours</p>
+              {siteConfig.listedHours.map((row) => (
+                <p key={row.days}>
+                  {row.days}: {row.time}
+                </p>
+              ))}
+              <p className="hint">From a public listing. Call before visiting.</p>
+            </div>
+          ) : null}
+          <div>
+            <p className="eyebrow">Google rating</p>
+            <a href={siteConfig.maps} target="_blank" rel="noreferrer">
+              {rating.value} out of 5 from {rating.count} reviews
+            </a>
+            <p className="hint">Checked {rating.checked}</p>
+            <a href={siteConfig.maps} target="_blank" rel="noreferrer">
               Get directions
             </a>
           </div>
         </div>
       </section>
+
       <section className="section">
         <div className="shell">
           <div className="section-head">
             <div>
-              <p className="eyebrow">Picked for everyday life</p>
-              <h2>The good stuff, without the guesswork.</h2>
+              <p className="eyebrow">Shop</p>
+              <h2>Sweater weather, sorted.</h2>
             </div>
-            <Link className="text-link" href="/shop">
-              Browse the complete demo shop →
+            <Link className="text-link" href={`/collections/${WINTER}`}>
+              Winter Collection ’26
             </Link>
           </div>
-          <div className="card-grid">
-            {activeProducts.slice(0, 8).map((product) => (
-              <ProductCard key={product.id} product={product} />
+          {demoMode ? (
+            <>
+              <FeaturedProducts />
+              <p>
+                <Link className="button secondary" href="/shop">
+                  Browse all products
+                </Link>
+              </p>
+            </>
+          ) : (
+            <p className="lede">
+              Winter sweaters, blankets and pet essentials are available by message.{" "}
+              <a href={siteConfig.instagram} target="_blank" rel="noreferrer">
+                Ask on Instagram
+              </a>{" "}
+              or call the store.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="section blue-section">
+        <div className="shell">
+          <h2>Care for your best friend.</h2>
+          <div className="service-grid">
+            {[
+              ["Grooming", "/grooming", "Ready for their next glow-up? Call or message to book."],
+              ["Boarding", "/boarding", "Need somewhere for them to stay? Ask us what’s possible."],
+              ["Day care", "/day-care", "Asking about the daytime? Check availability with us."],
+            ].map(([name, href, text]) => (
+              <article className="service-card" key={href}>
+                <h3>{name}</h3>
+                <p>{text}</p>
+                <Link className="button secondary" href={href}>
+                  About {name.toLowerCase()}
+                </Link>
+              </article>
             ))}
           </div>
         </div>
       </section>
-      <section className="section blue-section">
-        <div className="shell">
-          <div className="section-head">
-            <div>
-              <p className="eyebrow">Care under one roof</p>
-              <h2>Come for the care. Stay for the tail wags.</h2>
-            </div>
-            <p className="lede">
-              These routes demonstrate the service experience. Packages, prices and rules remain
-              clearly unconfirmed.
-            </p>
-          </div>
-          <div className="service-grid">
-            <article className="service-card">
-              <p className="eyebrow">Groom</p>
-              <h3>Fresh trim. Full strut.</h3>
-              <p>
-                See how the team, process and enquiry journey will be presented without inventing
-                service claims.
-              </p>
-              <Link className="button" href="/grooming">
-                Explore grooming
-              </Link>
-            </article>
-            <article className="service-card">
-              <p className="eyebrow">Stay</p>
-              <h3>A stay with people who care.</h3>
-              <p>
-                Boarding is public evidence; operating details and eligibility still require
-                confirmation.
-              </p>
-              <Link className="button secondary" href="/boarding">
-                Explore boarding
-              </Link>
-            </article>
-            <article className="service-card">
-              <p className="eyebrow">Play</p>
-              <h3>A good day out.</h3>
-              <p>
-                Day care appears in public highlights; the final service name and rules remain open.
-              </p>
-              <Link className="button secondary" href="/day-care">
-                Explore day care
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
+
       <section className="section">
-        <div className="shell split">
-          <PlaceholderArt scene="grooming-studio" alt="Real grooming process photograph slot" />
+        <div className={demoMode ? "shell split" : "shell narrow"}>
+          <PlaceholderArt
+            scene="grooming"
+            tone={2}
+            ratio="4 / 3"
+            alt="Placeholder for a grooming photograph"
+          />
           <div>
-            <p className="eyebrow">Inside the grooming studio</p>
-            <h2>The finish matters. The handling matters more.</h2>
+            <p className="eyebrow">Grooming</p>
+            <h2>Fresh trim. Full strut.</h2>
             <p className="lede">
-              The live page will introduce the real team, space and confirmed steps. Until those
-              details arrive, the demo stays honest and invites a call.
+              Tell us about your pet’s coat and temperament, and we’ll talk you through what we can
+              do and what it costs.
             </p>
-            <a className="button dark" href={"tel:+91" + siteConfig.phone}>
-              Call the studio
+            <a className="button dark" href={telLink(siteConfig.phone)}>
+              Call to book
             </a>
           </div>
         </div>
       </section>
+
       <section className="section dark-section">
         <div className="shell">
           <div className="section-head">
-            <div>
-              <p className="eyebrow">From @noddapaws</p>
-              <h2>Real pets. Real people. Big tail energy.</h2>
-            </div>
+            <h2>From the feed.</h2>
             <a
               className="button secondary"
               href={siteConfig.instagram}
               target="_blank"
               rel="noreferrer"
             >
-              Follow on Instagram
+              Follow {siteConfig.instagramHandle}
             </a>
           </div>
-          <div className="card-grid">
-            {[1, 2, 3, 4].map((n) => (
-              <a key={n} href={siteConfig.instagram} target="_blank" rel="noreferrer">
-                <PlaceholderArt
-                  scene={"reel-" + n}
-                  alt="Approved Instagram reel poster slot"
+          {siteConfig.reels.length ? (
+            <div className="card-grid">
+              {siteConfig.reels.map((reel) => (
+                <TapToLoad
+                  key={reel.url}
+                  src={`${reel.url.replace(/\/?$/, "/")}embed`}
+                  title={reel.caption}
+                  button="Play reel"
+                  fallbackHref={reel.url}
+                  fallbackText={`Watch on Instagram: ${reel.caption}`}
                   ratio="9 / 16"
                 />
-                <p>Tap to open Instagram · reel slot {n}</p>
-              </a>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <p className="lede">
+              New arrivals, grooming glow-ups and neighbourhood moments are posted on Instagram.
+            </p>
+          )}
         </div>
       </section>
+
+      <section className="section">
+        <div className="shell narrow">
+          <h2>Noticeboard</h2>
+          <OfferBoard />
+          <Link className="text-link" href="/offers">
+            Offers and past offers
+          </Link>
+        </div>
+      </section>
+
       <section className="section scrapbook">
-        <div className="shell split">
+        <div className={demoMode ? "shell split" : "shell narrow"}>
           <div>
-            <p className="eyebrow">Paws in the neighbourhood</p>
-            <h2>A birthday shared with dogs who needed it most.</h2>
+            <p className="eyebrow">Noddy and the neighbourhood</p>
+            <h2>A birthday that gave back.</h2>
             <p>
-              From 17–27 October, Nodda Paws hosted a Birthday Donation Drive with Seva Sarathi.
-              This is a dated past initiative; the year and approved photography still need
-              confirmation before publishing.
+              From 17 to 27 October 2026, Nodda Paws ran a Birthday Donation Drive with Seva
+              Sarathi, with a donation box outside the store. The announcement offered each donor a
+              ₹99 Nodda Paws voucher. The drive has ended.
             </p>
             <Link className="button secondary" href="/about">
-              Our story
+              About us
             </Link>
           </div>
           <PlaceholderArt
-            scene="community-drive"
-            alt="Approved community drive photograph slot"
+            scene="community"
+            tone={1}
             ratio="4 / 3"
+            alt="Placeholder for a photograph from the donation drive"
           />
         </div>
       </section>
+
       <section className="section">
+        <div className="shell narrow">
+          <h2>Questions</h2>
+          {faqs.map(([question, answer]) => (
+            <details className="faq" key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="section blue-section">
         <div className="shell split">
           <div>
-            <p className="eyebrow">Come say hello</p>
-            <h2>Find Nodda Paws in Tilak Nagar.</h2>
+            <p className="eyebrow">Visit</p>
+            <h2>Come say hello.</h2>
             <p className="lede">{siteConfig.address}</p>
             <div className="cluster">
               <a className="button" href={siteConfig.maps} target="_blank" rel="noreferrer">
                 Get directions
               </a>
-              <a className="button secondary" href={"tel:+91" + siteConfig.phone}>
+              <a className="button secondary" href={telLink(siteConfig.phone)}>
                 Call {siteConfig.phoneDisplay}
               </a>
             </div>
           </div>
-          <PlaceholderArt
-            scene="store-front"
-            alt="Recognisable store exterior photograph slot"
-            ratio="3 / 2"
+          <TapToLoad
+            src={siteConfig.mapEmbed}
+            title="Map showing Nodda Paws in Tilak Nagar"
+            button="Show map"
+            fallbackHref={siteConfig.maps}
+            fallbackText="Open in Google Maps"
+            ratio="4 / 3"
           />
         </div>
       </section>

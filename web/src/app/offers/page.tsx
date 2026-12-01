@@ -1,20 +1,20 @@
-import { BasicPage } from "@/components/BasicPage";
+import { OfferBoard } from "@/components/OfferBoard";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/offers",
+  "Offers",
+  "Current and past offers from Nodda Paws in Tilak Nagar.",
+);
+
 export default function Offers() {
   return (
-    <BasicPage
-      eyebrow="The noticeboard"
-      title="Nothing live—yet."
-      intro="There is no verified current offer. This honest state is what visitors see until a dated offer and terms are supplied."
-      scene="offer-poster"
-    >
-      <div className="panel">
-        <span className="badge">Ended</span>
-        <h2>Past offers stay in the past.</h2>
-        <p>
-          A previous birthday grooming offer has ended and is not bookable. Live offers will always
-          show start date, end date, coverage, terms and how to claim.
-        </p>
+    <main id="main" className="section">
+      <div className="shell narrow">
+        <p className="eyebrow">The noticeboard</p>
+        <h1>Offers</h1>
+        <OfferBoard archive />
       </div>
-    </BasicPage>
+    </main>
   );
 }

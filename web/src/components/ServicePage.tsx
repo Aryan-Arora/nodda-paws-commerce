@@ -1,48 +1,67 @@
-import { PlaceholderArt } from "./PlaceholderArt";
+import { demoMode, siteConfig, telLink } from "@/lib/config";
 import { EnquiryForm } from "./EnquiryForm";
-import { siteConfig } from "@/lib/config";
+import { PlaceholderArt, type Scene } from "./PlaceholderArt";
+
 export function ServicePage({
-  kind,
+  name,
+  scene,
+  tone,
   title,
   intro,
+  askAbout,
 }: {
-  kind: string;
+  name: string;
+  scene: Scene;
+  tone: number;
   title: string;
   intro: string;
+  askAbout: string[];
 }) {
   return (
     <main id="main">
-      <section className="section blue-section">
+      <section className="section-tight blue-section">
         <div className="shell split">
           <div>
-            <p className="eyebrow">Nodda Paws care · details [OPEN]</p>
+            <p className="eyebrow">{name} at Nodda Paws</p>
             <h1>{title}</h1>
             <p className="lede">{intro}</p>
-            <a className="button secondary" href={"tel:+91" + siteConfig.phone}>
-              Call {siteConfig.phoneDisplay}
-            </a>
+            <div className="cluster">
+              <a className="button" href={telLink(siteConfig.phone)}>
+                Call {siteConfig.phoneDisplay}
+              </a>
+              <a
+                className="button secondary"
+                href={siteConfig.instagram}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Message on Instagram
+              </a>
+            </div>
           </div>
           <PlaceholderArt
-            scene={kind + "-service"}
-            alt={"Approved real " + kind + " photograph slot"}
+            scene={scene}
+            tone={tone}
+            ratio="4 / 3"
+            alt={`Placeholder for a ${name.toLowerCase()} photograph`}
           />
         </div>
       </section>
       <section className="section">
-        <div className="shell split">
+        <div className={demoMode ? "shell split top" : "shell narrow"}>
           <div>
-            <h2>What the live page will answer.</h2>
-            <ul>
-              <li>Exactly what is included</li>
-              <li>Who the service suits and confirmed eligibility</li>
-              <li>Timings, duration and price</li>
-              <li>What to bring and how confirmation works</li>
+            <h2>Ask us when you call</h2>
+            <ul className="checklist">
+              {askAbout.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
-            <p className="notice">
-              These operational details are not yet confirmed, so the demo does not invent them.
+            <p>
+              <strong>Prices: call for prices.</strong> We’ll confirm availability and details with
+              you directly.
             </p>
           </div>
-          <EnquiryForm service={kind} />
+          {demoMode ? <EnquiryForm service={name} /> : null}
         </div>
       </section>
     </main>

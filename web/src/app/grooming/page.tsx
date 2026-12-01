@@ -1,10 +1,26 @@
 import { ServicePage } from "@/components/ServicePage";
-export default function Grooming() {
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/grooming",
+  "Grooming in Tilak Nagar",
+  "Ask Nodda Paws in Tilak Nagar, West Delhi about dog grooming.",
+);
+
+export default function Page() {
   return (
     <ServicePage
-      kind="grooming"
+      name="Grooming"
+      scene="grooming"
+      tone={2}
       title="Fresh trim. Full strut."
-      intro="Tell us about your pet and what they need. The live page will show only confirmed grooming services, prices and booking rules."
+      intro="Grooming is booked directly with the team. Call or send a message and tell us about your pet."
+      askAbout={[
+        "What a session includes for your pet",
+        "How long to set aside",
+        "Coat, skin or temperament notes we should know",
+        "Prices and available times",
+      ]}
     />
   );
 }

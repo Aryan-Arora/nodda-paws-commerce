@@ -1,153 +1,231 @@
 "use client";
-import { useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import type { Product } from "@/lib/types";
+import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { categories, colours, inCollection, WINTER } from "@/lib/catalogue";
+import { filterProducts, priceBands, type Filters } from "@/lib/filters";
+import { shopStore, useStore } from "@/lib/store";
 import { ProductCard } from "./ProductCard";
+
+const PAGE = 12;
+const sizeOrder = ["XS", "S", "M", "L", "XL"];
+const filterKeys = ["q", "pet", "size", "colour", "price", "availability", "sort"] as const;
+
 export function CatalogueBrowser({
-  products,
-  initialCategory,
+  collection,
+  searchFirst = false,
 }: {
-  products: Product[];
-  initialCategory?: string;
+  collection?: string;
+  searchFirst?: boolean;
 }) {
-  const params = useSearchParams(),
-    router = useRouter(),
-    [limit, setLimit] = useState(12);
-  const query = params.get("q") ?? "",
-    category = params.get("category") ?? initialCategory ?? "",
-    pet = params.get("pet") ?? "",
-    availability = params.get("availability") ?? "",
-    sort = params.get("sort") ?? "featured";
-  function setParam(key: string, value: string) {
-    const next = new URLSearchParams(params.toString());
-    value ? next.set(key, value) : next.delete(key);
-    router.replace("?" + next.toString(), { scroll: false });
-    setLimit(12);
+  const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const { products } = useStore(shopStore);
+  const filters: Filters = { collection };
+  for (const key of filterKeys) filters[key] = params.get(key) ?? "";
+
+  const [query, setQuery] = useState(filters.q ?? "");
+  const [shown, setShown] = useState(params.toString());
+  const [limit, setLimit] = useState(PAGE);
+  // Back, forward and "Clear all" change the URL, so the search box follows it.
+  if (shown !== params.toString()) {
+    setShown(params.toString());
+    setQuery(params.get("q") ?? "");
+    setLimit(PAGE);
   }
-  const filtered = useMemo(() => {
-    const items = products.filter(
-      (p) =>
-        (!query ||
-          p.name.toLowerCase().includes(query.toLowerCase()) ||
-          p.tags.some((t) => t.includes(query.toLowerCase()))) &&
-        (!category || p.category === category) &&
-        (!pet || p.pets.includes(pet as "dog" | "cat")) &&
-        (!availability ||
-          (availability === "available"
-            ? p.variants.some((v) => v.stock > 0)
-            : p.variants.every((v) => v.stock === 0))),
-    );
-    return items.toSorted((a, b) =>
-      sort === "low"
-        ? a.pricePaise - b.pricePaise
-        : sort === "high"
-          ? b.pricePaise - a.pricePaise
-          : sort === "name"
-            ? a.name.localeCompare(b.name)
-            : Number(Boolean(b.featured)) - Number(Boolean(a.featured)),
-    );
-  }, [products, query, category, pet, availability, sort]);
+  const timer = useRef<number>(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  function setParam(key: string, value: string) {
+    const next = new URLSearchParams(window.location.search);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    const text = next.toString();
+    router.replace(text ? `${pathname}?${text}` : pathname, { scroll: false });
+  }
+  function search(value: string) {
+    setQuery(value);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setParam("q", value.trim()), 250);
+  }
+
+  const scope = filterProducts(products, { collection });
+  const results = filterProducts(products, { ...filters, q: query });
+  const sizes = sizeOrder.filter((size) =>
+    scope.some((product) => product.variants.some((variant) => variant.size === size)),
+  );
+  const active = filterKeys.filter((key) => key !== "sort" && key !== "q" && filters[key]).length;
+
+  const select = (key: string, label: string, options: [string, string][]) => (
+    <div className="field">
+      <label htmlFor={`filter-${key}`}>{label}</label>
+      <select
+        id={`filter-${key}`}
+        value={filters[key as keyof Filters] ?? ""}
+        onChange={(event) => setParam(key, event.target.value)}
+      >
+        {options.map(([value, text]) => (
+          <option value={value} key={value}>
+            {text}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
+  const rail: [string, string, boolean][] = [
+    ["All", "/shop", !collection],
+    ["Winter ’26", `/collections/${WINTER}`, collection === WINTER],
+    ...categories.map(
+      ({ slug, label }) =>
+        [label, `/collections/${slug}`, collection === slug] as [string, string, boolean],
+    ),
+  ];
+
   return (
     <div>
-      <div className="category-rail" aria-label="Categories">
-        {["", "clothing", "walk", "sleep", "play", "care", "treats", "home"].map((value) => (
-          <button
-            className={"option " + (category === value ? "selected" : "")}
-            key={value || "all"}
-            onClick={() => setParam("category", value)}
+      <nav className="category-rail" aria-label="Collections">
+        {rail.map(([label, href, current]) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={current ? "page" : undefined}
+            className={current ? "selected" : ""}
           >
-            {value || "All favourites"}
-          </button>
+            {label}
+          </Link>
         ))}
-      </div>
-      <div className="catalogue-layout section-tight">
-        <aside className="filters panel" aria-label="Product filters">
-          <div className="field">
-            <label htmlFor="catalogue-search">Search</label>
-            <input
-              id="catalogue-search"
-              type="search"
-              value={query}
-              onChange={(e) => setParam("q", e.target.value)}
-              placeholder="Try “blanket”"
-            />
-          </div>
-          <fieldset>
-            <legend>Pet</legend>
-            {["", "dog", "cat"].map((value) => (
-              <label key={value || "all-pets"}>
-                <input
-                  type="radio"
-                  name="pet"
-                  checked={pet === value}
-                  onChange={() => setParam("pet", value)}
-                />
-                {value || "All pets"}
-              </label>
-            ))}
-          </fieldset>
-          <fieldset>
-            <legend>Availability</legend>
-            {["", "available", "sold-out"].map((value) => (
-              <label key={value || "all-stock"}>
-                <input
-                  type="radio"
-                  name="availability"
-                  checked={availability === value}
-                  onChange={() => setParam("availability", value)}
-                />
-                {value || "All states"}
-              </label>
-            ))}
-          </fieldset>
-          <button
-            className="button secondary"
-            type="button"
-            onClick={() => router.replace("?", { scroll: false })}
-          >
-            Clear all
-          </button>
-        </aside>
-        <section aria-live="polite">
+      </nav>
+      <form
+        className="search-row"
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault();
+          window.clearTimeout(timer.current);
+          setParam("q", query.trim());
+        }}
+      >
+        <div className="field">
+          <label htmlFor="catalogue-search">Search products</label>
+          <input
+            id="catalogue-search"
+            type="search"
+            value={query}
+            autoFocus={searchFirst}
+            autoComplete="off"
+            placeholder="Try “blanket”"
+            onChange={(event) => search(event.target.value)}
+          />
+        </div>
+      </form>
+      <div className="catalogue-layout">
+        <FilterPanel active={active}>
+          {select("pet", "Pet", [
+            ["", "All pets"],
+            ["dog", "Dog"],
+            ["cat", "Cat"],
+          ])}
+          {sizes.length
+            ? select("size", "Size", [
+                ["", "Any size"],
+                ...sizes.map((s) => [s, s] as [string, string]),
+              ])
+            : null}
+          {select("colour", "Colour", [
+            ["", "Any colour"],
+            ...colours.map((c) => [c, c] as [string, string]),
+          ])}
+          {select("price", "Price", [
+            ["", "Any price"],
+            ...priceBands.map((band) => [band.value, band.label] as [string, string]),
+          ])}
+          {select("availability", "Availability", [
+            ["", "All"],
+            ["in-stock", "In stock"],
+            ["sold-out", "Sold out"],
+          ])}
+          {active || query ? (
+            <Link className="button secondary" href={pathname} scroll={false}>
+              Clear all
+            </Link>
+          ) : null}
+        </FilterPanel>
+        <section aria-label="Results">
           <div className="toolbar">
-            <strong>{filtered.length} demo products</strong>
-            <label>
+            <p className="result-count" role="status">
+              <strong>
+                {results.length} {results.length === 1 ? "product" : "products"}
+              </strong>
+            </p>
+            <label className="sort">
               Sort{" "}
-              <select value={sort} onChange={(e) => setParam("sort", e.target.value)}>
+              <select
+                value={filters.sort || "featured"}
+                onChange={(event) =>
+                  setParam("sort", event.target.value === "featured" ? "" : event.target.value)
+                }
+              >
                 <option value="featured">Featured</option>
-                <option value="low">Price: low to high</option>
-                <option value="high">Price: high to low</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
                 <option value="name">Name</option>
               </select>
             </label>
           </div>
-          {filtered.length ? (
+          {results.length ? (
             <>
+              <h2 className="visually-hidden">Products</h2>
               <div className="card-grid">
-                {filtered.slice(0, limit).map((product) => (
+                {results.slice(0, limit).map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
-              {limit < filtered.length ? (
+              {limit < results.length ? (
                 <button
-                  className="button secondary"
+                  className="button secondary load-more"
                   type="button"
-                  onClick={() => setLimit((n) => n + 12)}
+                  onClick={() => setLimit((count) => count + PAGE)}
                 >
-                  Load more
+                  Load more ({results.length - limit} left)
                 </button>
               ) : null}
             </>
           ) : (
             <div className="empty-state">
-              <h2>Nothing matches those filters.</h2>
-              <p>Clear one or two and let’s try again.</p>
-              <button className="button" type="button" onClick={() => router.replace("?")}>
+              <h2>
+                {products.some((p) => !collection || inCollection(p, collection))
+                  ? "Nothing matches those filters."
+                  : "Nothing here yet."}
+              </h2>
+              <p>Clear a filter or try a different word.</p>
+              <Link className="button" href={pathname}>
                 Clear filters
-              </button>
+              </Link>
             </div>
           )}
         </section>
+      </div>
+    </div>
+  );
+}
+
+/** Collapsed on phones so products show first; always open on wide screens. */
+function FilterPanel({ active, children }: { active: number; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`filters ${open ? "open" : ""}`}>
+      <button
+        className="button secondary filter-toggle"
+        type="button"
+        aria-expanded={open}
+        aria-controls="filter-fields"
+        onClick={() => setOpen((value) => !value)}
+      >
+        Filters{active ? ` (${active})` : ""}
+      </button>
+      <div className="filter-fields" id="filter-fields">
+        {children}
       </div>
     </div>
   );

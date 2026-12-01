@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { demoMode, siteConfig, telLink } from "@/lib/config";
+
 export function PolicyPage({
   title,
   intro,
@@ -9,25 +12,32 @@ export function PolicyPage({
 }) {
   return (
     <main id="main" className="section">
-      <article className="shell" style={{ maxWidth: 820 }}>
-        <p className="eyebrow">Draft · not a live policy</p>
+      <article className="shell narrow">
+        <p className="eyebrow">{demoMode ? "Draft, not a live policy" : "Being prepared"}</p>
         <h1>{title}</h1>
-        <p className="lede">{intro}</p>
-        <p className="notice">
-          This route is intentionally marked as a draft. It cannot be used as customer terms until
-          the business and legal details are approved.
-        </p>
-        {points.map((point, index) => (
-          <section key={point}>
-            <h2>
-              {index + 1}. {point}
-            </h2>
-            <p>
-              [OPEN] Confirm the operational rule, responsible party, timing, exclusions and
-              customer contact process.
-            </p>
-          </section>
-        ))}
+        {demoMode ? (
+          <>
+            <p className="lede">{intro}</p>
+            <h2>What it will cover</h2>
+            <ul className="checklist">
+              {points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p className="lede">
+            This policy has not been published yet. Please ask us before you rely on it.
+          </p>
+        )}
+        <div className="cluster">
+          <a className="button" href={telLink(siteConfig.phone)}>
+            Call {siteConfig.phoneDisplay}
+          </a>
+          <Link className="button secondary" href="/contact">
+            Contact and directions
+          </Link>
+        </div>
       </article>
     </main>
   );

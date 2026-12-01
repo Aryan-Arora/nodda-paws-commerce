@@ -1,34 +1,38 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { demoMode } from "@/lib/config";
 import { guides } from "@/lib/content";
-export function generateStaticParams() {
-  return guides.map(({ slug }) => ({ slug }));
+import { pageMeta } from "@/lib/seo";
+
+type Props = { params: Promise<{ slug: string }> };
+export const generateStaticParams = () => guides.map(({ slug }) => ({ slug }));
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const guide = guides.find((item) => item.slug === slug);
+  return guide ? pageMeta(`/guides/${slug}`, guide.title, guide.summary, false) : {};
 }
-export default async function Guide({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params,
-    guide = guides.find((item) => item.slug === slug);
-  if (!guide) notFound();
+
+export default async function Guide({ params }: Props) {
+  const { slug } = await params;
+  const guide = guides.find((item) => item.slug === slug);
+  if (!demoMode || !guide) notFound();
   return (
     <main id="main" className="section">
-      <article className="shell" style={{ maxWidth: 760 }}>
-        <p className="eyebrow">Demo guide · editorial review required</p>
+      <article className="shell narrow">
+        <p className="eyebrow">Sample article, awaiting review</p>
         <h1>{guide.title}</h1>
         <p className="lede">{guide.summary}</p>
-        <div className="notice">
-          This page demonstrates long-form hierarchy. Product facts, measurements and care guidance
-          must be reviewed and sourced before publication.
-        </div>
-        <h2>Start with the useful facts.</h2>
-        <p>
-          Explain the task in plain language, list what someone needs, then show a short sequence.
-          Do not bury safety or eligibility information inside playful copy.
-        </p>
-        <h2>Ask the store when unsure.</h2>
-        <p>
-          Real guides can connect readers to relevant products or services, but advice must never
-          overstate suitability or outcomes.
-        </p>
+        {guide.sections.map(([heading, text]) => (
+          <section key={heading}>
+            <h2>{heading}</h2>
+            <p>{text}</p>
+          </section>
+        ))}
+        <Link className="text-link" href="/guides">
+          All guides
+        </Link>
       </article>
     </main>
   );
 }
-export const instant = false;

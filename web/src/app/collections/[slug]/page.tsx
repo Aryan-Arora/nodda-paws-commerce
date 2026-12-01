@@ -1,29 +1,45 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { activeProducts } from "@/lib/catalogue";
+import { ShopClosed } from "@/components/CartContents";
 import { CatalogueBrowser } from "@/components/CatalogueBrowser";
-const categories = ["clothing", "walk", "sleep", "play", "care", "treats", "home"];
-export function generateStaticParams() {
-  return categories.map((slug) => ({ slug }));
+import { collections } from "@/lib/catalogue";
+import { demoMode } from "@/lib/config";
+import { pageMeta } from "@/lib/seo";
+
+type Props = { params: Promise<{ slug: string }> };
+const find = (slug: string) => collections.find((collection) => collection.slug === slug);
+
+export const generateStaticParams = () => collections.map(({ slug }) => ({ slug }));
+
+export async function generateMetadata({ params }: Props) {
+  const collection = find((await params).slug);
+  return collection
+    ? pageMeta(
+        `/collections/${collection.slug}`,
+        collection.label,
+        `${collection.intro} From Nodda Paws, Tilak Nagar.`,
+      )
+    : {};
 }
-export default async function Collection({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  if (!categories.includes(slug)) notFound();
+
+export default async function Collection({ params }: Props) {
+  const collection = find((await params).slug);
+  if (!collection) notFound();
   return (
-    <main id="main">
-      <section className="section-tight blue-section">
-        <div className="shell">
-          <p className="eyebrow">Demo collection</p>
-          <h1>{slug[0].toUpperCase() + slug.slice(1)}</h1>
-          <p>One calm collection surface with real filtering behaviour and demo-only products.</p>
-        </div>
-      </section>
+    <main id="main" className="calm">
+      <div className="shell page-head">
+        <h1>{collection.label}</h1>
+        <p>{collection.intro}</p>
+      </div>
       <div className="shell">
-        <Suspense>
-          <CatalogueBrowser products={activeProducts} initialCategory={slug} />
-        </Suspense>
+        {demoMode ? (
+          <Suspense fallback={<p>Loading products…</p>}>
+            <CatalogueBrowser key={collection.slug} collection={collection.slug} />
+          </Suspense>
+        ) : (
+          <ShopClosed />
+        )}
       </div>
     </main>
   );
 }
-export const instant = false;

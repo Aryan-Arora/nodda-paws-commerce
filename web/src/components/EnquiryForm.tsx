@@ -1,67 +1,80 @@
 "use client";
-import { FormEvent, useState } from "react";
-import { phonePattern } from "@/lib/config";
+import { FormEvent, useRef, useState } from "react";
+import { phonePattern, type Errors } from "@/lib/validation";
+import { Field, focusFirstInvalid } from "./Field";
+
+const empty = { name: "", phone: "", pet: "", note: "" };
+
 export function EnquiryForm({ service }: { service: string }) {
-  const [name, setName] = useState(""),
-    [phone, setPhone] = useState(""),
-    [pet, setPet] = useState(""),
-    [sent, setSent] = useState(false),
-    [error, setError] = useState("");
-  function submit(e: FormEvent) {
-    e.preventDefault();
-    if (name.trim().length < 2 || !phonePattern.test(phone) || pet.trim().length < 1) {
-      setError("Complete your name, a valid 10-digit mobile number and your pet’s name.");
-      return;
-    }
-    setError("");
-    setSent(true);
+  const [values, setValues] = useState(empty);
+  const [errors, setErrors] = useState<Errors>({});
+  const [sent, setSent] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  const id = service.toLowerCase().replace(/\s+/g, "-");
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    const found: Errors = {};
+    if (values.name.trim().length < 2) found.name = "Enter your name.";
+    if (!phonePattern.test(values.phone)) found.phone = "Enter a 10-digit mobile number.";
+    if (!values.pet.trim()) found.pet = "Enter your pet’s name.";
+    setErrors(found);
+    if (Object.keys(found).length) focusFirstInvalid(form.current);
+    else setSent(true);
   }
+
   if (sent)
     return (
-      <div className="panel" role="status">
-        <h2>Demo enquiry received.</h2>
-        <p>
-          This success state is local only. It is not a confirmed booking and nothing has been sent
-          to Nodda Paws.
-        </p>
-        <button className="button secondary" onClick={() => setSent(false)}>
-          Send another demo
+      <div className="panel stack" role="status">
+        <h2>Demo enquiry complete.</h2>
+        <p>Nothing was sent to Nodda Paws and no booking was made. Please call to book.</p>
+        <button
+          className="button secondary"
+          type="button"
+          onClick={() => {
+            setValues(empty);
+            setSent(false);
+          }}
+        >
+          Start again
         </button>
       </div>
     );
+
+  const field = (key: "name" | "phone" | "pet", label: string, extra = {}) => (
+    <Field
+      id={`${id}-${key}`}
+      label={label}
+      error={errors[key]}
+      value={values[key]}
+      onChange={(event) => {
+        const value =
+          key === "phone" ? event.target.value.replace(/\D/g, "").slice(0, 10) : event.target.value;
+        setValues((current) => ({ ...current, [key]: value }));
+      }}
+      {...extra}
+    />
+  );
+
   return (
-    <form className="panel stack" onSubmit={submit} noValidate>
-      <h2>Ask about {service}</h2>
+    <form ref={form} className="panel stack" onSubmit={submit} noValidate>
+      <h2>Try the {service.toLowerCase()} enquiry</h2>
+      <p className="muted">A demo form: it does not reach the store.</p>
+      {field("name", "Your name", { autoComplete: "name" })}
+      {field("phone", "Mobile number", { inputMode: "numeric", autoComplete: "tel-national" })}
+      {field("pet", "Pet’s name")}
       <div className="field">
-        <label htmlFor={service + "-name"}>Your name</label>
-        <input id={service + "-name"} value={name} onChange={(e) => setName(e.target.value)} />
-      </div>
-      <div className="field">
-        <label htmlFor={service + "-phone"}>Mobile number</label>
-        <input
-          id={service + "-phone"}
-          inputMode="numeric"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+        <label htmlFor={`${id}-note`}>Anything the team should know? (optional)</label>
+        <textarea
+          id={`${id}-note`}
+          rows={4}
+          value={values.note}
+          onChange={(event) => setValues((current) => ({ ...current, note: event.target.value }))}
         />
       </div>
-      <div className="field">
-        <label htmlFor={service + "-pet"}>Pet’s name</label>
-        <input id={service + "-pet"} value={pet} onChange={(e) => setPet(e.target.value)} />
-      </div>
-      <div className="field">
-        <label htmlFor={service + "-note"}>Anything the team should know?</label>
-        <textarea id={service + "-note"} rows={4} />
-      </div>
-      {error ? (
-        <p className="field-error" role="alert">
-          {error}
-        </p>
-      ) : null}
       <button className="button" type="submit">
         Send demo enquiry
       </button>
-      <p className="muted">A live form will need an owner, privacy policy and response workflow.</p>
     </form>
   );
 }
